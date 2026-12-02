@@ -89,7 +89,7 @@ function run(){
   later(() => { mo.className = 'mo go'; }, 240);   /* Dec 2, Alex: just the LOCKED IN banner, nothing around it (no lines, no products) */
   later(() => { mo.classList.add('hit'); glints(10); }, 240 + 820);
   later(() => mo.classList.add('out'), 240 + 5200);
-  later(run, 240 + 5200 + 700);
+  later(run, 240 + 5200 + 300);
 }
 ready.then(() => still ? mo.classList.add('still') : run());
 document.addEventListener('visibilitychange', () => { if(still) return; if(document.hidden) stop(); else run(); });

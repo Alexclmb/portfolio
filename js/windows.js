@@ -616,24 +616,33 @@ function liveEmbed(b, title) {
   box.className = 'db-embed';
   const [w, h] = String(b.ratio || '4/3').split('/').map(Number);
   box.style.aspectRatio = w && h ? `${w} / ${h}` : '4 / 3';
-  box.style.background = b.bg || '#F5F5F5';
+  box.style.backgroundColor = b.bg || '#F5F5F5';
+  /* his skeleton (css/base.css .media-ph: the mark + the sweep) until the piece has painted */
+  const hold = () => box.classList.add('media-ph', 'is-loading', 'is-near');
+  hold();
   const mount = () => {
-    if (box.firstChild) return;
+    if (box.querySelector('iframe')) return;
     const f = document.createElement('iframe');
-    f.src = b.src; f.title = b.caption || title; f.tabIndex = -1; f.loading = 'lazy';
+    f.src = b.src; f.title = b.caption || title; f.tabIndex = -1;
     f.setAttribute('scrolling', 'no');
+    // the page loaded: give it a beat to draw its first frame, then fade it in over the skeleton
+    f.addEventListener('load', () => setTimeout(() => {
+      if (!f.isConnected) return;
+      f.classList.add('is-ready'); box.classList.remove('is-loading', 'is-near');
+      setTimeout(() => box.classList.remove('media-ph'), 240);
+    }, 450), { once: true });
     box.appendChild(f);
   };
-  const drop = () => { clearTimeout(box._t); box.replaceChildren(); };
+  const drop = () => { clearTimeout(box._t); box.querySelector('iframe')?.remove(); hold(); };
   if (reducedMotion() || !('IntersectionObserver' in window)) { mount(); return box; }
-  /* Dec 2 (Alex: the Jackpot case with 7 of these felt laggy): boot only once the box is a third on
-     screen, never while a genie runs, and only if it is still there 350 ms later, so scrolling past
-     several never runs them together. Leaving drops it at once. */
+  /* Boot once the box is a quarter on screen and still there 150 ms later (never while a genie
+     runs), so a fast scroll past several never runs them together. Leaving drops it at once and
+     brings the skeleton back. (Dec 2: was 350 ms and a third: pieces sat blank too long.) */
   const settle = () => {
     clearTimeout(box._t);
-    box._t = setTimeout(() => { if (document.documentElement.classList.contains('is-genie')) return settle(); if (box._in) mount(); }, 350);
+    box._t = setTimeout(() => { if (document.documentElement.classList.contains('is-genie')) return settle(); if (box._in) mount(); }, 150);
   };
-  eio ??= new IntersectionObserver(es => es.forEach(e => { const t = e.target; t._in = e.isIntersecting; (t._in ? t._settle : t._drop)(); }), { threshold: .34 });
+  eio ??= new IntersectionObserver(es => es.forEach(e => { const t = e.target; t._in = e.isIntersecting; (t._in ? t._settle : t._drop)(); }), { threshold: .25 });
   box._settle = settle; box._drop = drop;
   eio.observe(box);
   return box;
