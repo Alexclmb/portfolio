@@ -334,7 +334,11 @@ export function openWindow({ title, sub = '', render, kind = 'case', from = null
     if (isDesktop() && geom) { geom.w = Math.min(WIDTH[kind] || 720, vw() - 2 * OPEN_M); recentre(); applyGeom(); }
     if (startEl) scrollToStart(startEl);
   }
-  (document.documentElement.dataset.chrome === 'beads' ? $('winCloseBead') : $('winClose')).focus({ preventScroll: true });
+  /* Dec 2 (Alex: a shared link like /grail opened with a ring round the X): only a keyboard
+     user gets focus on the close button; a link or a click focuses the window itself, quietly. */
+  const closeBtn = document.documentElement.dataset.chrome === 'beads' ? $('winCloseBead') : $('winClose');
+  if (lastInputKeyboard) closeBtn.focus({ preventScroll: true });
+  else { if (!win.hasAttribute('tabindex')) win.setAttribute('tabindex', '-1'); win.focus({ preventScroll: true }); }
   if (DEBUG && window.__openT) {
     const t0 = window.__openT; window.__openT = 0;
     requestAnimationFrame(() => console.log(`[wavedebug] window open: click→first window frame ${(performance.now() - t0).toFixed(1)}ms`));
@@ -602,6 +606,9 @@ function ctaButton(label) {
 /* Live embed block: { type: 'embed', src: '/embeds/<name>/', ratio: '4/3', bg: '#F5F5F5', caption }.
    The box keeps its size and canvas colour; the iframe exists only while the box is near the
    view and is dropped when it leaves, so an off-screen piece costs nothing (like watchVideo). */
+let lastInputKeyboard = false;
+addEventListener('keydown', e => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') lastInputKeyboard = true; }, true);
+addEventListener('pointerdown', () => { lastInputKeyboard = false; }, true);
 let eio = null;
 function liveEmbed(b, title) {
   const box = document.createElement('button');

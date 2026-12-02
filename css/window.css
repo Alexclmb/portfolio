@@ -79,6 +79,7 @@ html.is-genie .win-scrim { -webkit-backdrop-filter: none; backdrop-filter: none;
 .close-btn:hover { color: var(--ink); }
 .close-btn svg { width: 22px; height: 22px; fill: currentColor; }
 .close-btn:focus-visible { border-radius: 50%; }
+.win:focus { outline: none; }   /* the window takes focus on open (link / click); no ring on it */
 
 /* ?chrome=beads: three small gel buttons instead of the close icon */
 .beads { display: none; align-items: center; gap: 8px; flex: none; }
