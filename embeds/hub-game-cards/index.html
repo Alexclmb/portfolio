@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Hub game cards</title>
+<style>
+  /* Live embed for the portfolio case (block type "embed"): the Jackpot client hub's game cards alone on the
+     neutral surface. Two live tiles with the holographic tilt (bencho "Tilt card": the art sinks under the pointer,
+     a rainbow foil + glare follow it) and a game still in testing, sealed in its booster pack. CSS and maths are
+     copied from Jackpot Client Hub/site/index.html (.tile-art / .foil / .glare / .pack*, TILT, packClip()).
+     A ghost cursor (never drawn) hovers each card in turn; a real pointer takes over and the loop resumes 1.5 s
+     after it leaves. No sound, nothing loaded from outside this folder. */
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: block; src: url("fonts/inter-latin-var.woff2") format("woff2"); }
+  @font-face { font-family: "Nanum Pen Script"; font-style: normal; font-weight: 400; font-display: block; src: url("fonts/nanum-pen-latin.woff2") format("woff2"); }
+  :root {
+    --primary: #ff6e1a; --surface: #1c1c1c; --radius-card: 8px; --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+    --font-hand: "Nanum Pen Script", "Bradley Hand", cursive;
+    --mono: url("a/monogram.svg");
+    --crinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0022 0.0032' numOctaves='2' seed='23'/%3E%3CfeColorMatrix type='luminanceToAlpha'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 1 0.2 1 0'/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='10' diffuseConstant='1'%3E%3CfeDistantLight azimuth='235' elevation='45'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='600' height='800' filter='url(%23f)'/%3E%3C/svg%3E");
+    --glint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0022 0.0032' numOctaves='2' seed='23'/%3E%3CfeColorMatrix type='luminanceToAlpha'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 1 0.2 1 0'/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3CfeSpecularLighting lighting-color='%23fff' surfaceScale='10' specularConstant='1.5' specularExponent='16'%3E%3CfeDistantLight azimuth='235' elevation='45'/%3E%3C/feSpecularLighting%3E%3C/filter%3E%3Crect width='600' height='800' filter='url(%23g)'/%3E%3C/svg%3E");
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #F5F5F5; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  /* a 4:3 design (1184x888) scaled to the frame. Tiles keep the hub's 232px grid width so the 32px hand lettering sits
+     on them as in the clip; the row is 782 wide (66% of the frame), centred */
+  #st { position: absolute; left: 50%; top: 50%; width: 1184px; height: 888px; margin: -444px 0 0 -592px; transform-origin: 50% 50%; }
+  .row { position: absolute; left: 201px; top: 287.68px; display: flex; gap: 43px; }
+  .tile { position: relative; width: 232px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  img { display: block; user-select: none; -webkit-user-drag: none; }
+
+  /* ---- from the hub: game tiles ---- */
+  .tile-art { position: relative; aspect-ratio: 328 / 442; border-radius: var(--radius-card); overflow: hidden; background: var(--surface); isolation: isolate; }
+  .tile-art img { width: 100%; height: 100%; object-fit: cover; outline: 1px solid rgb(255 255 255 / 0.1); outline-offset: -1px; border-radius: inherit; }
+  .tile-art::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 150ms ease; pointer-events: none; }
+  .tile.hov .tile-art::after { box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.24); }
+  /* holographic tilt: the art sinks under the pointer and a foil + glare follow it */
+  .tile-art { --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; --foil: 0; transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 600ms var(--ease-out); }
+  .tile-art.tilting { transition: transform 120ms ease-out; }
+  .foil, .glare { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: var(--foil); transition: opacity 300ms ease-out; }
+  .foil {   /* rainbow film that slides with the pointer; color-dodge keeps it in the art's highlights, not on flat darks */
+    background: repeating-linear-gradient(115deg, #ff7a7a 0%, #ffd36e 7%, #7dffb0 14%, #6ec8ff 21%, #c58bff 28%, #ff7a7a 35%);
+    background-size: 400% 400%; background-position: var(--mx) var(--my);
+    mix-blend-mode: color-dodge; filter: brightness(0.55) contrast(1.4) saturate(0.9);
+  }
+  .glare { background: radial-gradient(farthest-corner circle at var(--mx) var(--my), rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.06) 35%, rgb(0 0 0 / 0.28) 90%); mix-blend-mode: overlay; }
+
+  /* ---- from the hub: the sealed booster pack of a game in testing ---- */
+  .wrap, .sheen { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; }
+  .wrap { background: var(--crinkle) calc(var(--wx, 30%) - (var(--mx) - 50%) * 0.06) calc(var(--wy, 40%) - (var(--my) - 50%) * 0.06) / 260% auto; mix-blend-mode: overlay; opacity: 0.7; }
+  .wrap::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(170deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.03) 40%, rgb(255 255 255 / 0.07)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 0 22px rgb(255 255 255 / 0.08); }
+  .sheen { mix-blend-mode: screen; opacity: calc(0.45 + var(--foil) * 0.55); transition: opacity 300ms ease-out;
+    background: radial-gradient(farthest-corner circle at var(--mx) var(--my), #fff, rgb(255 255 255 / 0.35) 30%, transparent 62%),
+                linear-gradient(118deg, transparent 30%, rgb(255 255 255 / 0.55) 46%, transparent 62%);
+    -webkit-mask: var(--glint) calc(var(--wx, 30%) - (var(--mx) - 50%) * 0.06) calc(var(--wy, 40%) - (var(--my) - 50%) * 0.06) / 260% auto;
+    mask: var(--glint) calc(var(--wx, 30%) - (var(--mx) - 50%) * 0.06) calc(var(--wy, 40%) - (var(--my) - 50%) * 0.06) / 260% auto; }
+  .test { display: grid; place-items: center; gap: 2px; pointer-events: none; }
+  .test b { font-family: var(--font-hand); font-weight: 400; font-size: 32px; line-height: 1; color: var(--primary); rotate: -7deg; text-shadow: 0 1px 2px rgb(0 0 0 / 0.55); }
+  .test small { text-shadow: 0 1px 2px rgb(0 0 0 / 0.6); color: rgb(255 255 255 / 0.78); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .tile.is-testing .tile-art { background: none; border-radius: 0; overflow: visible; }
+  .tile.is-testing .tile-art::after { display: none; }
+  .pack { position: absolute; inset: 0; }
+  .pack-back, .pack-front { position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.03) 9%, rgb(255 255 255 / 0.02) 50%, rgb(255 255 255 / 0.03) 91%, rgb(255 255 255 / 0.12)),   /* pillow */
+      var(--film); }
+  .pack-back { --film: #171717; border-radius: var(--radius-card); }
+  .pack-lip { position: absolute; inset: 0; border-radius: var(--radius-card); filter: drop-shadow(0 0 0.6px rgb(255 255 255 / 0.5)) drop-shadow(0 -6px 10px rgb(0 0 0 / 0.45)); }
+  .pack-front { --film: rgb(31 31 31 / 0.97); isolation: isolate; border-radius: var(--radius-card); overflow: hidden; }
+  .pack-front .wrap { opacity: 0.4; border-radius: 0; }
+  .pack-front .sheen { border-radius: 0; }
+  .pack-front .wrap::before { border-radius: 0; box-shadow: none; }
+  .pack-front .test { position: absolute; left: 0; right: 0; top: calc(60% + 4px); bottom: 8px; align-content: center; z-index: 3; }
+  .pack-curl { position: absolute; inset: 0; background: linear-gradient(180deg, #3d3d3d, #2b2b2b 70%); }   /* the torn film folding outward */
+  .pack-curl.r { background: linear-gradient(180deg, #363636, #262626 70%); }
+  .pack-card { position: absolute; left: 14%; right: 14%; top: 5%; height: 66%; display: flex; flex-direction: column; align-items: center; padding-top: 12%;
+    border-radius: 6px; background: radial-gradient(120% 90% at 30% 0%, #2e2e2e, #1c1c1c 65%); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 8px 18px rgb(0 0 0 / 0.5);
+    transition: translate 450ms var(--ease-out); }
+  .pack-card::before { content: ""; width: 40%; aspect-ratio: 1; flex: none;   /* the monogram, printed in foil */
+    background: repeating-linear-gradient(115deg, #ff9a9a 0%, #ffe08a 7%, #9dffc4 14%, #8ad4ff 21%, #d4a8ff 28%, #ff9a9a 35%) var(--mx) var(--my) / 400% 400%;
+    -webkit-mask: var(--mono) center / contain no-repeat; mask: var(--mono) center / contain no-repeat;
+    filter: saturate(calc(0.15 + var(--foil) * 0.85)) brightness(calc(0.5 + var(--foil) * 0.4)); transition: filter 300ms ease-out; }
+  .tile.hov .pack-card { translate: 0 -14px; }   /* it slides up out of the split */
+
+  /* reduced motion: resting cards, each slightly turned, foil half on; nothing moves */
+  .still .tile-art, .still .tile-art * , .still .tile-art::after, .still .pack-card::before { transition: none !important; }
+</style>
+</head>
+<body>
+<div id="st">
+  <div class="row">
+    <div class="tile" data-k="0"><div class="tile-art"><img src="a/moles.webp" alt="Moles" width="328" height="442"><span class="foil"></span><span class="glare"></span></div></div>
+    <div class="tile" data-k="1"><div class="tile-art"><img src="a/flight_deck.webp" alt="Flight Deck" width="328" height="442"><span class="foil"></span><span class="glare"></span></div></div>
+    <div class="tile is-testing" data-k="2"><div class="tile-art" id="pack-art"></div></div>
+  </div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s), st = $('#st');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tiles = [...document.querySelectorAll('.tile')], arts = tiles.map((t) => t.querySelector('.tile-art'));
+
+/* fit the 1184x888 design to the frame */
+let k = 1;
+function fit(){ k = Math.min(innerWidth / 1184, innerHeight / 888); st.style.transform = 'scale(' + k + ')'; }
+addEventListener('resize', fit); fit();
+
+/* ---- the hub's booster pack: packClip() + wrapAt(), jittered from the game's slug ---- */
+const SLUG = new URLSearchParams(location.search).get('slug') || 'bingo_blitz';
+const PACK = { open: 20, split: 60, curl: 7 };
+function packClip(slug) {
+  let h = [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const rnd = () => (h = (Math.imul(h, 1103515245) + 12345) >>> 0) / 2 ** 32;
+  const tear = (xa, ya, xb, yb) => { const p = []; for (let i = 1; i < 8; i++) { const t = i / 8; p.push(`${(xa + (xb - xa) * t + (rnd() - 0.5) * 3).toFixed(1)}% ${(ya + (yb - ya) * t + (rnd() - 0.5) * 2).toFixed(1)}%`); } return p; };
+  const { open: o, split: d, curl: c } = PACK;
+  const left = tear(o, 0, 50, d), right = tear(50, d, 100 - o, 0);
+  const front = `polygon(${['0% 0%', `${o}% 0%`, ...left, `50% ${d}%`, ...right, `${100 - o}% 0%`, '100% 0%', '100% 100%', '0% 100%'].join(', ')})`;
+  const curlL = `polygon(${[`${o}% 0%`, ...left, `50% ${d}%`, `${o - c}% 0%`].join(', ')})`;
+  const curlR = `polygon(${[`50% ${d}%`, ...right, `${100 - o}% 0%`, `${100 - o + c}% 0%`].join(', ')})`;
+  return { front, curlL, curlR };
+}
+const wrapAt = (slug, n) => [...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0) + n * 7) % 997, 17) % 100;
+{ const { front, curlL, curlR } = packClip(SLUG);
+  $('#pack-art').innerHTML = `<div class="pack" aria-hidden="true" style="--wx: ${wrapAt(SLUG, 0)}%; --wy: ${wrapAt(SLUG, 1)}%">
+    <span class="pack-back"></span><span class="pack-card"></span>
+    <span class="pack-lip"><span class="pack-front" style="clip-path: ${front}"><span class="wrap"></span><span class="sheen"></span><span class="test"><b>in testing</b><small>Preview build</small></span></span><span class="pack-curl" style="clip-path: ${curlL}"></span><span class="pack-curl r" style="clip-path: ${curlR}"></span></span>
+  </div>`; }
+
+/* ---- the hub's tilt maths: px/py across the tile, TILT degrees at the edge, foil + glare follow ---- */
+const TILT = 9;
+const W = 232, H = 232 * 442 / 328, TOP = 287.68, LEFT = [201, 476, 751];   // tile boxes in design px (never transformed)
+let cur = -1;
+const untilt = (art) => { art.classList.remove('tilting'); for (const p of ['--rx', '--ry', '--foil']) art.style.removeProperty(p); };
+function setHover(i){
+  if (i === cur) return;
+  if (cur >= 0) { untilt(arts[cur]); tiles[cur].classList.remove('hov'); }
+  cur = i;
+  if (i >= 0) tiles[i].classList.add('hov');
+}
+/* x, y in design px: which tile is under it, and how that tile turns */
+function pointAt(x, y){
+  const i = y >= TOP && y <= TOP + H ? LEFT.findIndex((l) => x >= l && x <= l + W) : -1;
+  setHover(i);
+  if (i < 0) return;
+  const px = Math.min(1, Math.max(0, (x - LEFT[i]) / W)), py = Math.min(1, Math.max(0, (y - TOP) / H));
+  const art = arts[i], s = art.style;
+  art.classList.add('tilting');
+  s.setProperty('--mx', `${(px * 100).toFixed(1)}%`); s.setProperty('--my', `${(py * 100).toFixed(1)}%`); s.setProperty('--foil', '1');
+  s.setProperty('--ry', `${((px - 0.5) * 2 * TILT).toFixed(2)}deg`); s.setProperty('--rx', `${(-(py - 0.5) * 2 * TILT).toFixed(2)}deg`);
+}
+
+/* ---- reduced motion: three resting cards, each a little turned, foil half on ---- */
+if (still) {
+  document.body.classList.add('still');
+  [[0.22, 0.3], [0.5, 0.22], [0.8, 0.32]].forEach(([px, py], i) => { const s = arts[i].style;
+    s.setProperty('--mx', px * 100 + '%'); s.setProperty('--my', py * 100 + '%'); s.setProperty('--foil', '0.6');
+    s.setProperty('--ry', ((px - 0.5) * 2 * TILT * 0.6).toFixed(2) + 'deg'); s.setProperty('--rx', (-(py - 0.5) * 2 * TILT * 0.6).toFixed(2) + 'deg'); });
+} else {
+  /* ---- the ghost cursor: a time-keyed Catmull-Rom path (Barry-Goldman, knots = seconds) that sweeps each card
+     for ~2.5 s, hops the gap, then leaves the row and lets the cards rest flat. Never drawn. ---- */
+  const PASS = [[0, 0.06, 0.66], [0.45, 0.24, 0.28], [0.95, 0.68, 0.16], [1.5, 0.9, 0.5], [2.0, 0.56, 0.84], [2.5, 0.95, 0.56]];
+  const flipY = (p) => p.map(([t, x, y]) => [t, x, 1 - y + 0.04]);
+  const PASSES = [PASS, flipY(PASS), PASS.map(([t, x, y]) => [t, x, Math.min(0.9, y + 0.04)])];
+  const KEYS = [], add = (t, x, y) => KEYS.push({ t, x, y });
+  add(0, 46, 730);                                                                   // off the row, bottom left
+  let t = 0.55;
+  PASSES.forEach((pass, i) => {
+    pass.forEach(([dt, fx, fy]) => add(t + dt, LEFT[i] + fx * W, TOP + fy * H));
+    t += 2.5;
+    if (i < 2) { add(t + 0.2, LEFT[i] + W + 21.5, TOP + 0.5 * H); t += 0.4; }       // across the gap
+  });
+  add(t + 0.55, 1138, 740);                                                          // away, bottom right
+  const LOOP = t + 0.55 + 1.8;                                                       // then the cards rest flat
+  function path(s){
+    if (s >= KEYS[KEYS.length - 1].t) return KEYS[KEYS.length - 1];
+    let j = 0; while (KEYS[j + 1].t <= s) j++;
+    const P1 = KEYS[j], P2 = KEYS[j + 1], P0 = KEYS[j - 1] || { t: P1.t - 1, x: P1.x, y: P1.y }, P3 = KEYS[j + 2] || { t: P2.t + 1, x: P2.x, y: P2.y };
+    const L = (a, b, ta, tb, key) => ((tb - s) * a[key] + (s - ta) * b[key]) / (tb - ta);
+    const out = {};
+    for (const key of ['x', 'y']) {
+      const A1 = L(P0, P1, P0.t, P1.t, key), A2 = L(P1, P2, P1.t, P2.t, key), A3 = L(P2, P3, P2.t, P3.t, key);
+      const B1 = ((P2.t - s) * A1 + (s - P0.t) * A2) / (P2.t - P0.t), B2 = ((P3.t - s) * A2 + (s - P1.t) * A3) / (P3.t - P1.t);
+      out[key] = ((P2.t - s) * B1 + (s - P1.t) * B2) / (P2.t - P1.t);
+    }
+    return out;
+  }
+
+  let raf = 0, t0 = 0, ghost = true, resume = 0;
+  function frame(now){
+    const s = ((now - t0) / 1000) % LOOP, p = path(s);
+    pointAt(p.x, p.y);
+    raf = requestAnimationFrame(frame);
+  }
+  function startGhost(){ cancelAnimationFrame(raf); ghost = true; t0 = performance.now(); raf = requestAnimationFrame(frame); }
+  function stopGhost(){ cancelAnimationFrame(raf); raf = 0; ghost = false; }
+
+  /* a real pointer takes over; the loop comes back 1.5 s after it leaves */
+  const toDesign = (e) => { const r = st.getBoundingClientRect(); return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; };
+  function real(e){
+    clearTimeout(resume); resume = 0;
+    if (ghost) stopGhost();
+    pointAt(...toDesign(e));
+  }
+  function gone(){
+    setHover(-1);
+    clearTimeout(resume);
+    resume = setTimeout(() => { resume = 0; if (!document.hidden) startGhost(); }, 1500);
+  }
+  addEventListener('pointermove', real, { passive: true });
+  addEventListener('pointerdown', real, { passive: true });
+  document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) gone(); });
+  addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') gone(); });
+  addEventListener('pointercancel', gone);
+  addEventListener('blur', () => { if (!ghost && !resume) gone(); });
+
+  /* no work while the tab is hidden */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; clearTimeout(resume); resume = 0; setHover(-1); }
+    else if (ghost || !raf) startGhost();
+  });
+
+  /* wait for the art and the hand font, so the first pass doesn't pop in */
+  const imgs = [...document.images].map((i) => i.decode ? i.decode().catch(() => {}) : Promise.resolve());
+  const fonts = document.fonts ? Promise.all([document.fonts.load('32px "Nanum Pen Script"'), document.fonts.load('600 10px Inter')]).catch(() => {}) : Promise.resolve();
+  Promise.all([...imgs, fonts]).then(() => { if (!document.hidden && ghost) startGhost(); });
+}
+</script>
+</body>
+</html>

@@ -217,7 +217,8 @@
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212472/uzgsqmhldegl5ok4osfl.png": "3200x2400",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212473/larckdigaznzcww4nlwc.png": "3200x2400",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213081/q6deqn5g4mn7j6fjvywn.png": "2400x1800",
-    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213567/uvundnqkmmnvru4ne0ld.mp4": "2400x1800"
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213567/uvundnqkmmnvru4ne0ld.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796229682/weuemflcvrmfxfbs5coc.mp4": "2400x1800"
   },
   "socials": {
     "x": "https://x.com/Alexclmb",
@@ -718,8 +719,10 @@
           "batch": "2026-12"
         },
         {
-          "type": "image",
-          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213567/uvundnqkmmnvru4ne0ld.mp4",
+          "type": "embed",
+          "src": "/embeds/hub-game-cards/",
+          "ratio": "4/3",
+          "bg": "#F5F5F5",
           "caption": "Game card hover",
           "batch": "2026-12"
         },
@@ -1108,7 +1111,7 @@
       "batch": "2026-12"
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213567/uvundnqkmmnvru4ne0ld.mp4",
+      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796229682/weuemflcvrmfxfbs5coc.mp4",
       "projectIdx": 6,
       "batch": "2026-12"
     },
@@ -1142,7 +1145,7 @@
     }
   ],
   "publishedAt": "2026-08-07T10:45:30.113Z",
-  "savedAt": "2026-12-02T13:27:53.000Z",
+  "savedAt": "2026-12-02T16:41:23.000Z",
   "sameImage": [
     [
       "e9n4js9cmj9flstniipa",
