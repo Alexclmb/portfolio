@@ -617,10 +617,17 @@ function liveEmbed(b, title) {
     f.setAttribute('scrolling', 'no');
     box.appendChild(f);
   };
-  const drop = () => box.replaceChildren();
+  const drop = () => { clearTimeout(box._t); box.replaceChildren(); };
   if (reducedMotion() || !('IntersectionObserver' in window)) { mount(); return box; }
-  eio ??= new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? e.target._mount : e.target._drop)()), { rootMargin: '200px 0px' });
-  box._mount = mount; box._drop = drop;
+  /* Dec 2 (Alex: the Jackpot case with 7 of these felt laggy): boot only once the box is a third on
+     screen, never while a genie runs, and only if it is still there 350 ms later, so scrolling past
+     several never runs them together. Leaving drops it at once. */
+  const settle = () => {
+    clearTimeout(box._t);
+    box._t = setTimeout(() => { if (document.documentElement.classList.contains('is-genie')) return settle(); if (box._in) mount(); }, 350);
+  };
+  eio ??= new IntersectionObserver(es => es.forEach(e => { const t = e.target; t._in = e.isIntersecting; (t._in ? t._settle : t._drop)(); }), { threshold: .34 });
+  box._settle = settle; box._drop = drop;
   eio.observe(box);
   return box;
 }
