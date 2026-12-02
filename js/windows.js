@@ -683,6 +683,8 @@ export function renderCase(content, p, { onMedia, startAt = null }) {
         const d = document.createElement('div');
         d.className = 'db-text';
         d.innerHTML = (b.heading ? `<p class="db-text-h">${esc(b.heading)}</p>` : '') + paras.map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('');
+        /* Dec 2: a section can link to its own playable build (only Alex's prototype links, never a PR/dev URL) */
+        if (b.link) d.insertAdjacentHTML('beforeend', `<p class="db-text-cta"><a class="btn btn-line" href="${esc(b.link)}" target="_blank" rel="noopener">${esc(b.linkLabel || 'Play the prototype')}${icon('external', 15)}</a></p>`);
         blocksEl.appendChild(d);
         return;
       }

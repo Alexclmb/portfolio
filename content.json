@@ -727,7 +727,9 @@
           "type": "text",
           "heading": "Le Chad",
           "body": "A looksmaxxing satire slot for Jackpot Studios: a nerd climbs five stages from Normie to a marble Gigachad, one Ascension at a time. Laura painted the characters and symbols. I directed the art and designed the UI, the big moments and the motion, and built the playable prototype.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "link": "https://lechad--jackpot-protos.netlify.app/?mute",
+          "linkLabel": "Play the prototype"
         },
         {
           "type": "image",
@@ -789,7 +791,9 @@
           "type": "text",
           "heading": "Executive affAIrs",
           "body": "A Jackpot Studios original: a CEO climbs the corner office one fling at a time, and one of the doors hides a spy. I designed the game, the pixel-art direction, the UI and motion, and the launch kit for jackpot.bet.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "link": "https://corneroffice--jackpot-protos.netlify.app/?map=world",
+          "linkLabel": "Play the prototype"
         },
         {
           "type": "image",
@@ -847,7 +851,9 @@
           "type": "text",
           "heading": "Landing page",
           "body": "The new jackpot.studio landing page: fully branded Originals and distinctive Slots, made for casino operators.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "link": "https://jackpot.studio",
+          "linkLabel": "Visit the site"
         },
         {
           "type": "image",
@@ -859,7 +865,9 @@
           "type": "text",
           "heading": "Snort",
           "body": "The loading bar is a mirror tray: he hangs off it and snorts the line while the game loads. What's left on the tray is the progress.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "link": "https://snort-loader.jackpot-protos.pages.dev",
+          "linkLabel": "See it live"
         },
         {
           "type": "embed",
@@ -1139,7 +1147,7 @@
     }
   ],
   "publishedAt": "2026-08-07T10:45:30.113Z",
-  "savedAt": "2026-12-02T12:13:06.000Z",
+  "savedAt": "2026-12-02T12:23:10.000Z",
   "sameImage": [
     [
       "e9n4js9cmj9flstniipa",

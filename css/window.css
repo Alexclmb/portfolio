@@ -293,3 +293,4 @@ html[data-chrome="beads"] .win-title-row { justify-content: flex-start; gap: var
   box-shadow: 1px 1px 0 0 var(--media-ring);
 }
 .proof-bubble.is-below .tail { bottom: auto; top: -5px; transform: rotate(-135deg); }
+.db-text-cta { margin-top: var(--s-4, 12px); }   /* the section's "Play the prototype" button (js/windows.js) */

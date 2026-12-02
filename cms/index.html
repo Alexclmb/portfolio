@@ -3928,7 +3928,11 @@ function renderBlock(b, bi, total) {
   } else {
     body = `
       <input type="text" data-block-key="heading" data-bi="${bi}" value="${escAttr(b.heading || '')}" placeholder="Heading (optional)">
-      <div class="block-cap"><textarea rows="3" data-block-key="body" data-bi="${bi}" placeholder="Paragraph — blank line starts a new one">${escHtml(b.body || '')}</textarea></div>`;
+      <div class="block-cap"><textarea rows="3" data-block-key="body" data-bi="${bi}" placeholder="Paragraph — blank line starts a new one">${escHtml(b.body || '')}</textarea></div>
+      <div class="field-row">
+        <div class="block-cap"><input type="url" data-block-key="link" data-bi="${bi}" value="${escAttr(b.link || '')}" placeholder="Prototype link (optional) — your own link, never a PR/dev build"></div>
+        <div class="block-cap"><input type="text" data-block-key="linkLabel" data-bi="${bi}" value="${escAttr(b.linkLabel || '')}" placeholder="Button label (default: Play the prototype)"></div>
+      </div>`;
   }
 
   return `
