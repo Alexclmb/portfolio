@@ -216,7 +216,8 @@
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212472/fu1y9doytqz0htxixyny.png": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212472/uzgsqmhldegl5ok4osfl.png": "3200x2400",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212473/larckdigaznzcww4nlwc.png": "3200x2400",
-    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213081/q6deqn5g4mn7j6fjvywn.png": "2400x1800"
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213081/q6deqn5g4mn7j6fjvywn.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213567/uvundnqkmmnvru4ne0ld.mp4": "2400x1800"
   },
   "socials": {
     "x": "https://x.com/Alexclmb",
@@ -717,6 +718,12 @@
           "batch": "2026-12"
         },
         {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213567/uvundnqkmmnvru4ne0ld.mp4",
+          "caption": "Game card hover",
+          "batch": "2026-12"
+        },
+        {
           "type": "text",
           "heading": "Le Chad",
           "body": "A looksmaxxing satire slot for Jackpot Studios: a nerd climbs five stages from Normie to a marble Gigachad, one Ascension at a time. Laura painted the characters and symbols. I directed the art and designed the UI, the big moments and the motion, and built the playable prototype.",
@@ -1098,6 +1105,11 @@
       "batch": "2026-12"
     },
     {
+      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213567/uvundnqkmmnvru4ne0ld.mp4",
+      "projectIdx": 6,
+      "batch": "2026-12"
+    },
+    {
       "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1784851712/xch9sacwhrpw04lb6oi6.webp",
       "projectIdx": 3
     },
@@ -1127,7 +1139,7 @@
     }
   ],
   "publishedAt": "2026-08-07T10:45:30.113Z",
-  "savedAt": "2026-12-02T11:54:00.000Z",
+  "savedAt": "2026-12-02T12:13:06.000Z",
   "sameImage": [
     [
       "e9n4js9cmj9flstniipa",
