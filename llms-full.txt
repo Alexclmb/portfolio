@@ -16,7 +16,7 @@ A mobile app for opening collectible card packs: pick a pack, swipe to rip it op
 
 I designed the opening itself inside the client's app: the 3D pack and tear, the graded slab, the rarity reveal and the result screen.
 
-Shown: Pack opening and card reveal; Graded card slab; Pack shop and pick; Browse, pick, reveal.
+Shown: Pack opening and card reveal; Graded card slab; Pack shop and pick; Browse, pick, reveal; Logo exploration; Logo animation.
 
 ## AI analytics dashboard design (Vallum case study)
 
@@ -66,7 +66,7 @@ The loading bar is a mirror tray: he hangs off it and snorts the line while the 
 
 Where a new casino signs up, sends its compliance documents and gets its API keys, on staging first and production once approved.
 
-Shown: Custom games hero animation; Base game; Big win banners; Big win escalation; Free spins intro; Aura meter; Symbols, painted by Laura; Characters, painted by Laura; Mobile; Gameplay; Leather Jacket switch; Door reveal: affair or spy; Mobile game and finale; Ending scene; Launch stories; Shared chart round; Landing page hero; Snort loader, live; API keys and verification on mobile; API keys and verification on mobile; Game animations; Game animations; Game UI; Marketing website; Craps UI and game assets; Craps UI and game assets; Plinko UI and game design; Mobile UI; Thumbnails; Game background animation; Slot symbol animation.
+Shown: Custom games hero animation; Base game; Big win banners; Big win escalation; Free spins intro; Aura meter; Symbols; Characters; Mobile; Gameplay; Leather Jacket switch; Door reveal: affair or spy; Mobile game and finale; Ending scene; Launch stories; Shared chart round; Landing page hero; Snort loader, live; API keys and verification on mobile; API keys and verification on mobile; Game animations; Game animations; Game UI; Marketing website; Craps UI and game assets; Craps UI and game assets; Plinko UI and game design; Mobile UI; Thumbnails; Game background animation; Slot symbol animation.
 
 ## Email SaaS redesign and Apple Vision Pro prototype (Emaily case study)
 
