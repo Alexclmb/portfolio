@@ -173,8 +173,8 @@
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173306/csim7v65ckp4hgnmc3ee.png": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173316/wnbzvwkfvb8scjal7o6e.mp4": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/video/upload/v1796174930/w8tdil0zvkpmaineotzo.mp4": "2400x1800",
-    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796212132/q18ok26smzjhrgwzon0n.mp4": "2400x1800",
-    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212439/l53ozgtzxbj0cu75a0wh.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213119/pb9washlxesgr5fge8wi.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213149/xet8xviejxpl3m3xxoys.png": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212440/f6mfselj3dxdgwaendxr.png": "3200x2400",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212459/crtr1lrfjor3gjoel7rm.png": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212462/bsp5cw8gqzrufj9w7taw.png": "2400x1800",
@@ -215,7 +215,8 @@
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212472/azslo3tjgn7uub7q8qio.png": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212472/fu1y9doytqz0htxixyny.png": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212472/uzgsqmhldegl5ok4osfl.png": "3200x2400",
-    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212473/larckdigaznzcww4nlwc.png": "3200x2400"
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212473/larckdigaznzcww4nlwc.png": "3200x2400",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213081/q6deqn5g4mn7j6fjvywn.png": "2400x1800"
   },
   "socials": {
     "x": "https://x.com/Alexclmb",
@@ -642,7 +643,7 @@
         },
         {
           "type": "image",
-          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796212132/q18ok26smzjhrgwzon0n.mp4",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213119/pb9washlxesgr5fge8wi.mp4",
           "caption": ""
         }
       ],
@@ -977,7 +978,7 @@
         },
         {
           "type": "image",
-          "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212439/l53ozgtzxbj0cu75a0wh.png",
+          "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213149/xet8xviejxpl3m3xxoys.png",
           "caption": "Logo exploration",
           "batch": "2026-12"
         },
@@ -1006,19 +1007,19 @@
       "metric": "0 → 50k+ users"
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1785015618/kir1x0lyxybrwfyspiya.png",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212470/zgkgmwdhcsa9gfpz75wk.png",
       "projectIdx": 5,
       "caption": "Emaily",
       "metric": "+80% MRR"
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212465/tgmq1bistckni3asapzm.png",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213081/q6deqn5g4mn7j6fjvywn.png",
       "projectIdx": 2,
       "caption": "Raena AI",
       "metric": "0 → 1M+ users"
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1786057841/vz0mg42rfqjzznhqe7ph.png",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212461/fnra5h9cskfrdqbnjldp.png",
       "projectIdx": 1,
       "caption": "Kodai",
       "metric": "0 → 30k+ users"
@@ -1030,7 +1031,7 @@
       "metric": "0 → 500k+ users"
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1785014877/qbdkmfokoimyjgto1hws.png",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212467/pfnkdgztmotbvx5dgbo3.png",
       "projectIdx": 4,
       "caption": "Bau Match",
       "metric": "+60% MRR"
@@ -1092,7 +1093,7 @@
       "batch": "2026-12"
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796212132/q18ok26smzjhrgwzon0n.mp4",
+      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213119/pb9washlxesgr5fge8wi.mp4",
       "projectIdx": 4,
       "batch": "2026-12"
     },
@@ -1105,15 +1106,15 @@
       "projectIdx": 6
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1785015618/kir1x0lyxybrwfyspiya.png",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212470/zgkgmwdhcsa9gfpz75wk.png",
       "projectIdx": 5
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212465/tgmq1bistckni3asapzm.png",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213081/q6deqn5g4mn7j6fjvywn.png",
       "projectIdx": 2
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1786057841/vz0mg42rfqjzznhqe7ph.png",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212461/fnra5h9cskfrdqbnjldp.png",
       "projectIdx": 1
     },
     {
@@ -1121,25 +1122,13 @@
       "projectIdx": 0
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1785014877/qbdkmfokoimyjgto1hws.png",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212467/pfnkdgztmotbvx5dgbo3.png",
       "projectIdx": 4
     }
   ],
   "publishedAt": "2026-08-07T10:45:30.113Z",
   "savedAt": "2026-12-02T11:54:00.000Z",
   "sameImage": [
-    [
-      "kir1x0lyxybrwfyspiya",
-      "nxgw5swr3kas58fsnhyu"
-    ],
-    [
-      "vz0mg42rfqjzznhqe7ph",
-      "blga3yjio9qq6j8slytv"
-    ],
-    [
-      "qbdkmfokoimyjgto1hws",
-      "ynypkqafosd7jepwecrh"
-    ],
     [
       "e9n4js9cmj9flstniipa",
       "lih8w7ms5yjhy3urgfif"
