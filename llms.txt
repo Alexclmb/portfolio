@@ -14,7 +14,7 @@ Hey, I'm Alex. For 8 years I've helped startups turn rough ideas into products p
 
 - [Card pack opening experience for a collectibles app](https://alexcolombel.com/grail): Grail case study. Client: a confidential client. Result: 0 → 20k users.
 - [AI analytics dashboard design](https://alexcolombel.com/vallum): Vallum case study. Client: Vallum. Result: +92% satisfaction score.
-- [Casino game UI, art direction and design systems](https://alexcolombel.com/jackpot-studio): Jackpot Studios case study. Client: Jackpot Studios. Result: 0 → 50k+ users.
+- [Casino game UI, art direction and design systems](https://alexcolombel.com/jackpot-studio): Jackpot Studios case study. Client: Jackpot Studios. Result: $5B+ wagered.
 - [Email SaaS redesign and Apple Vision Pro prototype](https://alexcolombel.com/emaily): Emaily case study. Client: Emaily. Result: +80% MRR.
 - [Brand identity, mobile app and website for a SaaS](https://alexcolombel.com/raena-ai): Raena AI case study. Client: Raena AI. Result: 0 → 1M+ users.
 - [Software redesign for 30k+ users](https://alexcolombel.com/kodai): Kodai case study. Client: Kodai. Result: 0 → 30k+ users.
