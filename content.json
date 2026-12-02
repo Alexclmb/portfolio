@@ -1040,7 +1040,7 @@
       "metric": "0 → 30k+ users"
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1784851714/ig8ybuzn1uu59qcr1y0q.webp",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212459/crtr1lrfjor3gjoel7rm.png",
       "projectIdx": 0,
       "caption": "SmartSolve",
       "metric": "0 → 500k+ users"
@@ -1108,11 +1108,6 @@
       "batch": "2026-12"
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213119/pb9washlxesgr5fge8wi.mp4",
-      "projectIdx": 4,
-      "batch": "2026-12"
-    },
-    {
       "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213567/uvundnqkmmnvru4ne0ld.mp4",
       "projectIdx": 6,
       "batch": "2026-12"
@@ -1138,7 +1133,7 @@
       "projectIdx": 1
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1784851714/ig8ybuzn1uu59qcr1y0q.webp",
+      "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212459/crtr1lrfjor3gjoel7rm.png",
       "projectIdx": 0
     },
     {
@@ -1147,7 +1142,7 @@
     }
   ],
   "publishedAt": "2026-08-07T10:45:30.113Z",
-  "savedAt": "2026-12-02T13:09:56.000Z",
+  "savedAt": "2026-12-02T13:27:53.000Z",
   "sameImage": [
     [
       "e9n4js9cmj9flstniipa",
