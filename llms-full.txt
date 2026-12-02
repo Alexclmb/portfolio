@@ -10,37 +10,13 @@ Contact: alex.colombel@gmail.com · https://alexcolombel.com/contact
 
 URL: https://alexcolombel.com/grail
 Client: a confidential client
-Result: New project
+Result: 0 → 20k users
 
 A mobile app for opening collectible card packs: pick a pack, swipe to rip it open and watch a graded card climb through the rarities before it lands.
 
 I designed the opening itself inside the client's app: the 3D pack and tear, the graded slab, the rarity reveal and the result screen.
 
 Shown: Pack opening and card reveal; Graded card slab; Pack shop and pick; Browse, pick, reveal.
-
-## Slot game art direction, UI and playable prototype (Le Chad case study)
-
-URL: https://alexcolombel.com/le-chad
-Client: Jackpot Studios
-Result: New slot
-
-A looksmaxxing satire slot for Jackpot Studios: a nerd climbs five stages from Normie to a marble Gigachad, one Ascension at a time.
-
-Laura painted the characters and symbols. I directed the art and designed the UI, the big moments and the motion, and built the playable prototype.
-
-Shown: Base game; Big win banners; Big win escalation; Free spins intro; Aura meter; Symbols, painted by Laura; Characters, painted by Laura; Mobile.
-
-## Casino original: game design, pixel-art direction and UI (Executive affAIrs case study)
-
-URL: https://alexcolombel.com/executive-affairs
-Client: Jackpot Studios
-Result: New original
-
-A Jackpot Studios original: a CEO climbs the corner office one fling at a time, and one of the doors hides a spy.
-
-I designed the game, the pixel-art direction, the UI and motion, and the launch kit for jackpot.bet.
-
-Shown: Gameplay; Leather Jacket switch; Door reveal: affair or spy; Mobile game and finale; Ending scene; Launch stories.
 
 ## AI analytics dashboard design (Vallum case study)
 
@@ -66,6 +42,14 @@ The job is as much direction as it is design. I set the direction for each title
 
 A signed-in hub where casino operators find every Jackpot Studios game, play the demos, copy game codes and download marketing art.
 
+### Le Chad
+
+A looksmaxxing satire slot for Jackpot Studios: a nerd climbs five stages from Normie to a marble Gigachad, one Ascension at a time. Laura painted the characters and symbols. I directed the art and designed the UI, the big moments and the motion, and built the playable prototype.
+
+### Executive affAIrs
+
+A Jackpot Studios original: a CEO climbs the corner office one fling at a time, and one of the doors hides a spy. I designed the game, the pixel-art direction, the UI and motion, and the launch kit for jackpot.bet.
+
 ### Landing page
 
 The new jackpot.studio landing page: fully branded Originals and distinctive Slots, made for casino operators.
@@ -78,7 +62,7 @@ The loading bar is a mirror tray: he hangs off it and snorts the line while the 
 
 Where a new casino signs up, sends its compliance documents and gets its API keys, on staging first and production once approved.
 
-Shown: Custom games hero animation; Landing page hero; Snort loader, live; API keys and verification on mobile; API keys and verification on mobile; Game animations; Game animations; Game UI; Marketing website; Craps UI and game assets; Craps UI and game assets; Plinko UI and game design; Mobile UI; Thumbnails; Game background animation; Slot symbol animation.
+Shown: Custom games hero animation; Base game; Big win banners; Big win escalation; Free spins intro; Aura meter; Symbols, painted by Laura; Characters, painted by Laura; Mobile; Gameplay; Leather Jacket switch; Door reveal: affair or spy; Mobile game and finale; Ending scene; Launch stories; Landing page hero; Snort loader, live; API keys and verification on mobile; API keys and verification on mobile; Game animations; Game animations; Game UI; Marketing website; Craps UI and game assets; Craps UI and game assets; Plinko UI and game design; Mobile UI; Thumbnails; Game background animation; Slot symbol animation.
 
 ## Email SaaS redesign and Apple Vision Pro prototype (Emaily case study)
 
