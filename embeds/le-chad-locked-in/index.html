@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le Chad Locked In</title>
+<style>
+  /* Live embed for the portfolio case (block type "embed"): the LOCKED IN free-spins card alone on the neutral
+     surface. His products are pulled into the lock, the banner slams, the free-spin count lands. Lifted from
+     featureIntro() / moment() / lootIn() in Le Chad (prototype)/slot/index.html; the dark tunnel and the "tap to start"
+     hint are left out, and the small lines are inked for the light surface. No sound. */
+  @font-face{font-family:'Barlow Semi Condensed';font-weight:600;src:url(a/latin_BarlowSemiCondensed_600.woff2) format('woff2')}
+  @font-face{font-family:'Barlow Semi Condensed';font-weight:700;src:url(a/latin_BarlowSemiCondensed_700.woff2) format('woff2')}
+  html,body{margin:0;height:100%;overflow:hidden;background:#F5F5F5}
+  #st{position:absolute;left:50%;top:50%;width:1040px;height:780px;margin:-390px 0 0 -520px;transform-origin:50% 50%;
+    font-family:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif}
+  .burst,.glints{position:absolute;inset:0;pointer-events:none}
+  .lt{position:absolute;background:center/contain no-repeat}
+  .mo{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max-content;transition:opacity .4s ease, transform .4s ease}
+  .mo.out{opacity:0;transform:scale(1.04)}
+  .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .k{font-weight:700;font-size:22px;line-height:1;letter-spacing:.34em;text-transform:uppercase;color:#6E6670;margin-bottom:10px}
+  .lk{display:block;width:700px;height:auto}
+  .fs{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin-top:4px}
+  .n8{display:block;width:53px;height:80px;background:url(a/n8.webp) center/100% 100% no-repeat}
+  .fsw{display:block;width:340px;aspect-ratio:1100/259;background:url(a/free-spins.webp) center/contain no-repeat;margin-bottom:4px}
+  .s{font-weight:600;font-size:22px;line-height:1.3;letter-spacing:.03em;color:#3A3340;margin-top:16px}
+  .k,.fs,.s,.lk{opacity:0}
+  .go .lk{animation:lkSlam .5s cubic-bezier(.2,1.6,.45,1) .52s both}
+  .go .k,.go .fs,.go .s{animation:fadeUp .45s ease-out .9s both}
+  .go .fs{animation-delay:1s} .go .s{animation-delay:1.12s}
+  @keyframes lkSlam{0%{opacity:0;transform:translateY(-5%) scale(1.2) rotate(-5deg)}45%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes fadeUp{from{opacity:0;translate:0 14px}to{opacity:1}}
+  .mo.hit .inner{animation:moShake .42s linear}
+  @keyframes moShake{0%,100%{transform:none}15%{transform:translate(-10px,6px)}30%{transform:translate(9px,-7px)}45%{transform:translate(-7px,-5px)}60%{transform:translate(6px,5px)}80%{transform:translate(-3px,2px)}}
+  .pz{position:absolute;background:#FFC93A;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);pointer-events:none}
+  .still .k,.still .fs,.still .s,.still .lk{opacity:1}
+</style>
+</head>
+<body>
+<div id="st">
+  <div class="burst"></div>
+  <div class="mo"><div class="inner">
+    <img class="lk" alt="Locked In" src="a/locked-in.webp">
+  </div></div>
+  <div class="glints"></div>
+</div>
+<script>
+const $ = s => document.querySelector(s), st = $('#st'), mo = $('.mo');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P = ['tape','hammer','jaw-gum','vial','hair-graft','syringe','mask','lock'].map(n => 'a/s/' + n + '.webp');
+function fit(){ const k = Math.min(innerWidth / 1040, innerHeight / 780); st.style.transform = 'scale(' + k + ')'; }
+addEventListener('resize', fit); fit();
+const imgs = ['a/locked-in.webp', 'a/free-spins.webp', 'a/n8.webp'].concat(P);
+const ready = Promise.all(imgs.map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })).concat(document.fonts.ready));
+let timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const anim = (el, kf, o) => el.animate(kf, o).finished.catch(() => {});
+function stop(){ timers.forEach(clearTimeout); timers = []; document.querySelectorAll('.burst > *, .glints > *').forEach(e => e.remove()); }
+/* LOCKED IN: everything is pulled into the lock from all round the frame */
+function lootIn(n){
+  /* from the frame's edge (inside a 5% margin) into the lock */
+  const box = $('.burst'), r = $('.lk').getBoundingClientRect(), sr = st.getBoundingClientRect(), k = sr.width / 1040;
+  const cx = (r.left + r.width * .78 - sr.left) / k, cy = (r.top + r.height * .5 - sr.top) / k;
+  for(let i = 0; i < n; i++){
+    const d = document.createElement('div'), sz = 64 + Math.random() * 30, a = i / n * Math.PI * 2 + Math.random() * .3, M = 52 + sz / 2;
+    const sx = 520 + Math.cos(a) * (520 - M), sy = 390 + Math.sin(a) * (390 - M);
+    d.className = 'lt'; d.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (cx - sz / 2) + 'px;top:' + (cy - sz / 2) + 'px;background-image:url(' + P[i % P.length] + ')';
+    box.appendChild(d);
+    const r0 = Math.random() * 360;
+    anim(d, [{opacity:0, transform:'translate(' + (sx - cx).toFixed(1) + 'px,' + (sy - cy).toFixed(1) + 'px) rotate(' + r0 + 'deg) scale(1)'},
+      {opacity:1, offset:.25},
+      {opacity:1, transform:'translate(0,0) rotate(' + (r0 + 300) + 'deg) scale(.15)'}], {duration:600 + Math.random() * 160, delay:i * 22, easing:'cubic-bezier(.55,0,.9,.6)', fill:'both'}).then(() => d.remove());
+  }
+}
+function glints(n){
+  const r = $('.lk').getBoundingClientRect(), s = st.getBoundingClientRect(), k = s.width / 1040;
+  const c = {x:(r.left + r.width / 2 - s.left) / k, y:(r.top + r.height / 2 - s.top) / k, w:r.width / k, h:r.height / k};
+  for(let i = 0; i < n; i++) later(() => {
+    const p = document.createElement('i'), sz = 40 * (.55 + Math.random() * .8);
+    p.className = 'pz'; p.style.cssText = 'left:' + (c.x + (Math.random() - .5) * c.w * .95 - sz / 2) + 'px;top:' + (c.y + (Math.random() - .5) * c.h * .9 - sz / 2) + 'px;width:' + sz + 'px;height:' + sz + 'px';
+    $('.glints').appendChild(p);
+    anim(p, [{transform:'scale(0) rotate(0deg)'}, {transform:'scale(1) rotate(45deg)', offset:.4}, {transform:'scale(0) rotate(90deg)'}], {duration:620, easing:'ease-in-out'}).then(() => p.remove());
+  }, i * 210 + Math.random() * 140);
+}
+function run(){
+  stop(); mo.className = 'mo'; void mo.offsetWidth;
+  later(() => { mo.className = 'mo go'; }, 240);   /* Dec 2, Alex: just the LOCKED IN banner, nothing around it (no lines, no products) */
+  later(() => { mo.classList.add('hit'); glints(10); }, 240 + 820);
+  later(() => mo.classList.add('out'), 240 + 5200);
+  later(run, 240 + 5200 + 700);
+}
+ready.then(() => still ? mo.classList.add('still') : run());
+document.addEventListener('visibilitychange', () => { if(still) return; if(document.hidden) stop(); else run(); });
+</script>
+</body>
+</html>

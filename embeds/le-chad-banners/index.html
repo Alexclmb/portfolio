@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le Chad banners</title>
+<style>
+  /* Live embed for the portfolio case (block type "embed"): the five win/feature banners of Le Chad in the layout of
+     the static sheet (new-media/le-chad/le-chad-12-win-banners.png, same positions and sizes on a 2400x1800 design).
+     Each slams in with the game's own entrance (lkSlam, cubic-bezier(.2,1.6,.45,1); MOGGED with its red/cyan split),
+     one after another; then they idle (float, a shine sweep, the flames flickering, sparkles on the lock), exit
+     together and loop. Banners are the game's moments-gl set (AI stand-ins in Laura's style). No sound. */
+  html,body{margin:0;height:100%;overflow:hidden;background:#F5F5F5}
+  #st{position:absolute;left:50%;top:50%;width:2400px;height:1800px;margin:-900px 0 0 -1200px;transform-origin:50% 50%}
+  #all{position:absolute;inset:0;transition:opacity .4s ease, transform .4s ease;transform-origin:50% 50%}
+  #all.out{opacity:0;transform:scale(.97)}
+  .b{position:absolute}
+  .b .f{position:absolute;inset:0;animation:float var(--fd,3.2s) ease-in-out var(--fo,0s) infinite alternate}
+  .b img,.b .sh{position:absolute;inset:0;width:100%;height:100%}
+  .b img{opacity:0}
+  .b.go img{animation:lkSlam .5s cubic-bezier(.2,1.6,.45,1) both}
+  @keyframes lkSlam{0%{opacity:0;transform:translateY(-4%) scale(1.12) rotate(-5deg)}45%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes float{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+  /* MOGGED: the red/cyan split on the slam */
+  .b.go.chroma img{animation:lkSlam .5s cubic-bezier(.2,1.6,.45,1) both, lkChroma .16s steps(2) 8;
+    filter:drop-shadow(-8px 0 0 rgba(255,46,84,.85)) drop-shadow(8px 0 0 rgba(0,224,255,.85))}
+  .b.go.chroma.calm img{filter:none;animation:lkSlam .5s cubic-bezier(.2,1.6,.45,1) both}
+  @keyframes lkChroma{50%{filter:drop-shadow(-4px 3px 0 rgba(255,46,84,.85)) drop-shadow(5px -3px 0 rgba(0,224,255,.85))}}
+  /* the flames on LET HIM COOK and GLOW UP flicker */
+  .b.idle.fire img{animation:lkSlam .5s cubic-bezier(.2,1.6,.45,1) both, flick 1.9s steps(1) infinite}
+  @keyframes flick{0%{filter:brightness(1) saturate(1)}12%{filter:brightness(1.07) saturate(1.12)}21%{filter:brightness(1.02)}
+    40%{filter:brightness(1.09) saturate(1.15)}52%{filter:brightness(1)}71%{filter:brightness(1.06) saturate(1.1)}86%{filter:brightness(1.01)}}
+  /* a glossy shine sweeps across the art (masked by the banner itself) */
+  .b .sh{opacity:0;pointer-events:none;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;
+    background:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 58%) no-repeat;background-size:300% 100%}
+  .b .sh.on{animation:shine .9s cubic-bezier(.4,0,.3,1) both}
+  @keyframes shine{0%{opacity:1;background-position:100% 0}100%{opacity:1;background-position:0 0}}
+  .b.hit .f{animation:bump .42s linear, float var(--fd,3.2s) ease-in-out var(--fo,0s) infinite alternate}
+  @keyframes bump{0%,100%{translate:0 0}15%{translate:-10px 6px}30%{translate:9px -7px}45%{translate:-7px -5px}60%{translate:6px 5px}80%{translate:-3px 2px}}
+  .pz{position:absolute;background:#FFC93A;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);pointer-events:none}
+  .pz.w{background:#FFF4C8}
+  .still .b img{opacity:1;animation:none}
+</style>
+</head>
+<body>
+<div id="st"><div id="all"></div></div>
+<script>
+const $ = s => document.querySelector(s), st = $('#st'), all = $('#all');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* x, y, w, h on the 2400x1800 sheet */
+const B = [
+  {n:'let-him-cook', r:[240, 412, 594, 421], fire:true},
+  {n:'mogged', r:[924, 379, 513, 487], chroma:true},
+  {n:'ascended', r:[1527, 425, 633, 394]},
+  {n:'glow-up', r:[545, 956, 537, 465], fire:true},
+  {n:'locked-in', r:[1172, 1005, 683, 366], lock:[.86, .24]},
+];
+B.forEach((b, i) => {
+  const d = document.createElement('div'); d.className = 'b'; b.el = d;
+  d.style.cssText = 'left:' + b.r[0] + 'px;top:' + b.r[1] + 'px;width:' + b.r[2] + 'px;height:' + b.r[3] + 'px;--m:url(a/' + b.n + '.webp);--fd:' + (2.8 + i * .37) + 's;--fo:-' + (i * .9) + 's';
+  d.innerHTML = '<div class="f"><img alt="" src="a/' + b.n + '.webp"><div class="sh"></div></div>';
+  all.appendChild(d);
+});
+function fit(){ const k = Math.min(innerWidth / 2400, innerHeight / 1800); st.style.transform = 'scale(' + k + ')'; }
+addEventListener('resize', fit); fit();
+const ready = Promise.all(B.map(b => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = 'a/' + b.n + '.webp'; })));
+let timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const anim = (el, kf, o) => el.animate(kf, o).finished.catch(() => {});
+function stop(){ timers.forEach(clearTimeout); timers = []; document.querySelectorAll('.pz').forEach(e => e.remove()); }
+function star(x, y, sz, ms, w){
+  const p = document.createElement('i'); p.className = 'pz' + (w ? ' w' : ''); p.style.cssText = 'left:' + (x - sz / 2) + 'px;top:' + (y - sz / 2) + 'px;width:' + sz + 'px;height:' + sz + 'px';
+  all.appendChild(p);
+  anim(p, [{transform:'scale(0) rotate(0deg)'}, {transform:'scale(1) rotate(45deg)', offset:.4}, {transform:'scale(0) rotate(90deg)'}], {duration:ms, easing:'ease-in-out'}).then(() => p.remove());
+}
+/* the glints the banners are drawn with, twinkling on the art */
+function glints(b, n){ const [x, y, w, h] = b.r; for(let i = 0; i < n; i++) later(() => star(x + w * (.1 + Math.random() * .8), y + h * (.12 + Math.random() * .76), 46 * (.55 + Math.random() * .8), 620, true), i * 170 + Math.random() * 120); }
+function shine(b){ const s = b.el.querySelector('.sh'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
+function enter(b){
+  b.el.className = 'b'; void b.el.offsetWidth;
+  b.el.className = 'b go' + (b.chroma ? ' chroma' : '');
+  later(() => { b.el.classList.add('hit'); glints(b, 4); }, 260);
+  later(() => { b.el.classList.remove('hit'); if(b.chroma) b.el.classList.add('calm'); if(b.fire) b.el.classList.add('idle', 'fire'); }, 1300);
+}
+function run(){
+  stop(); all.classList.remove('out'); B.forEach(b => { b.el.className = 'b'; });
+  B.forEach((b, i) => later(() => enter(b), 300 + i * 380));
+  /* the hold: a shine runs across each in turn, twice; glints keep twinkling; the lock sparkles */
+  [2700, 5100].forEach(t0 => B.forEach((b, i) => later(() => shine(b), t0 + i * 220)));
+  for(let t = 2600; t < 7600; t += 700) later(() => glints(B[(Math.random() * 5) | 0], 2), t);
+  const L = B[4]; for(let t = 2400; t < 7600; t += 520) later(() => star(L.r[0] + L.r[2] * (L.lock[0] + (Math.random() - .5) * .14), L.r[1] + L.r[3] * (L.lock[1] + (Math.random() - .5) * .3), 40 + Math.random() * 26, 560, Math.random() < .5), t);
+  later(() => all.classList.add('out'), 8000);
+  later(run, 8650);
+}
+ready.then(() => still ? all.classList.add('still') : run());
+document.addEventListener('visibilitychange', () => { if(still) return; if(document.hidden) stop(); else run(); });
+</script>
+</body>
+</html>

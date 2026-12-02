@@ -49,6 +49,7 @@ function lighten(tpl, el) {
     });
   });
   tpl.querySelectorAll('video').forEach(v => v.remove());
+  tpl.querySelectorAll('.db-embed iframe').forEach(f => f.remove());   // a copy never boots a live embed
   // the copies show the pictures the live window already shows (decoded and faded in);
   // the others keep the placeholder and are never loaded or decoded mid-run
   const live = [...el.querySelectorAll('img')], copies2 = [...tpl.querySelectorAll('img:not([data-poster])')];
@@ -598,6 +599,32 @@ function ctaButton(label) {
   return `<a class="btn btn-primary" href="/contact" data-route="/contact"><span class="btn-label"><span>${esc(label)}</span>${icon('chevronRight', 15)}</span><span class="btn-icon">${icon('mailSend', 16)}</span></a>`;
 }
 
+/* Live embed block: { type: 'embed', src: '/embeds/<name>/', ratio: '4/3', bg: '#F5F5F5', caption }.
+   The box keeps its size and canvas colour; the iframe exists only while the box is near the
+   view and is dropped when it leaves, so an off-screen piece costs nothing (like watchVideo). */
+let eio = null;
+function liveEmbed(b, title) {
+  const box = document.createElement('button');
+  box.type = 'button';
+  box.className = 'db-embed';
+  const [w, h] = String(b.ratio || '4/3').split('/').map(Number);
+  box.style.aspectRatio = w && h ? `${w} / ${h}` : '4 / 3';
+  box.style.background = b.bg || '#F5F5F5';
+  const mount = () => {
+    if (box.firstChild) return;
+    const f = document.createElement('iframe');
+    f.src = b.src; f.title = b.caption || title; f.tabIndex = -1; f.loading = 'lazy';
+    f.setAttribute('scrolling', 'no');
+    box.appendChild(f);
+  };
+  const drop = () => box.replaceChildren();
+  if (reducedMotion() || !('IntersectionObserver' in window)) { mount(); return box; }
+  eio ??= new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? e.target._mount : e.target._drop)()), { rootMargin: '200px 0px' });
+  box._mount = mount; box._drop = drop;
+  eio.observe(box);
+  return box;
+}
+
 /* Case study: his modal body. Overview label, the two paragraphs, the blocks
    in author order, then Share / Start a project / Live website pinned below. */
 export function renderCase(content, p, { onMedia, startAt = null }) {
@@ -643,6 +670,22 @@ export function renderCase(content, p, { onMedia, startAt = null }) {
         d.className = 'db-text';
         d.innerHTML = (b.heading ? `<p class="db-text-h">${esc(b.heading)}</p>` : '') + paras.map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('');
         blocksEl.appendChild(d);
+        return;
+      }
+      if (b.type === 'embed') {   // a live HTML piece (an element lifted out of a game), see liveEmbed()
+        if (!b.src) return;
+        const fig = document.createElement('figure');
+        fig.className = 'db-figure';
+        const box = liveEmbed(b, p.title), k = flat.length;
+        const [rw, rh] = String(b.ratio || '4/3').split('/').map(Number);
+        const item = { url: b.src, embed: true, bg: b.bg || '#F5F5F5', ratio: rw && rh ? rw / rh : 4 / 3, title: p.title, caption: esc(b.caption || '') };
+        item.thumb = () => box.querySelector('iframe') || box;
+        flat.push(item);
+        box.setAttribute('aria-label', `${p.title}${b.caption ? ', ' + b.caption : ''}. View full size`);
+        box.addEventListener('click', () => onMedia(flat, k, { el: item.thumb() }));   // opens live in the lightbox
+        fig.appendChild(box);
+        if (b.caption) { const c = document.createElement('figcaption'); c.className = 'db-caption'; c.textContent = b.caption; fig.appendChild(c); }
+        blocksEl.appendChild(fig);
         return;
       }
       const urls = (b.type === 'duo' ? (b.images || []) : [b.image]).filter(Boolean);

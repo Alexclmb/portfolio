@@ -333,3 +333,10 @@ html.sitter-hover .strip, html.sitter-hover .strip * { cursor: pointer; }
 
 /* (no dev-only offsets: the layout is identical on localhost and in production;
    the Agentation toolbar may overlap the theme button in dev, and it is draggable) */
+
+/* The metric, printed straight onto the black folder front (Dec 2: replaced the paper sticker; Alex picked
+   this over a label, a pill under the name and hover-only): white number, the unit in 55 % white under it. */
+.tag { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;
+  pointer-events: none; white-space: nowrap; color: var(--bg); font-variant-numeric: tabular-nums; }
+.tag b { font-size: 11px; line-height: 12px; font-weight: var(--w-semi); letter-spacing: -.1px; }
+.tag i { font-style: normal; font-size: 8px; line-height: 10px; color: var(--bg); opacity: .55; }

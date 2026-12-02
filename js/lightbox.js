@@ -105,6 +105,17 @@ function play(el, frames, opts) {
    the full file decodes (the tile's own <img>, or a video poster). */
 function makeMedia(it, ph) {
   let el;
+  if (it.embed) {   // a live HTML piece: a fresh iframe at lightbox size, on its own canvas colour
+    el = document.createElement('div');
+    el.className = 'lb-embed';
+    el.style.background = it.bg || '#F5F5F5';
+    const f = document.createElement('iframe');
+    f.src = it.url; f.title = it.title || '';
+    f.setAttribute('scrolling', 'no');
+    el.appendChild(f);
+    size(el, it);
+    return el;
+  }
   if (isVideo(it.url)) {
     el = document.createElement('video');
     el.muted = true; el.loop = true; el.playsInline = true; el.autoplay = !reducedMotion();

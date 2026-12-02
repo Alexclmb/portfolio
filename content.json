@@ -145,7 +145,33 @@
     "https://res.cloudinary.com/pc2jrabx/video/upload/v1786099391/cfy4djse85z3gn0yipi5.mov": "1190x1006",
     "https://res.cloudinary.com/pc2jrabx/video/upload/v1786099408/g3muscdskpyen7dnj3wi.mov": "1190x794",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1786099459/jz33lawolr5bu4avyjin.png": "1196x1062",
-    "https://res.cloudinary.com/pc2jrabx/image/upload/v1786099489/di0ymie0cqei0q0xfpio.png": "1198x1486"
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1786099489/di0ymie0cqei0q0xfpio.png": "1198x1486",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169804/olgn8pmqnpjnrbfqr1nv.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169808/cn6l0qrkqq3q2xhfcph6.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169812/hgxw9y2we3gl0kngiejx.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169815/dqq4ddpw58hnuee8hopv.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796169818/d6j6rvynbkiejoid04vr.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169821/dbjqhzipuy2ihkw0qwuu.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169823/ttcw0rjjclx0mgl8lvim.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169826/czajqispn1ubhvepfqhu.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796169828/lepohhwkx3bme0wh3bno.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796169683/xylzs8zamjhyxioqwtuq.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796171534/p5ey0547osfkkidkuwvc.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796171536/sehvcuinoswllx89rnlf.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796171537/nmbbm4sevcxocmgc5ehb.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796171539/oxmm43vspvp06pztxxed.mp4": "1800x2250",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796171543/m4rq3mkcfa5ucuiem84n.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796171547/urzdrtuazdpzzsq7uavv.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796171556/i8td5j1qv9kbckdsdvie.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173289/tyrehwxqe4mmevenhqdk.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173290/bfjpd95uxmkdhjjvbzqr.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173291/zgv0nr8juhx0t07fwpix.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173293/q9mmivkfw1hb3uuz1qcg.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173296/pth2jd7dpofy9bqch9ih.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173300/kahb9degfkszaq2tujwu.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173304/xrry0jnciyn7dvbc2xlx.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173306/csim7v65ckp4hgnmc3ee.png": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173316/wnbzvwkfvb8scjal7o6e.mp4": "2400x1800"
   },
   "socials": {
     "x": "https://x.com/Alexclmb",
@@ -634,6 +660,59 @@
       "desc2": "The job is as much direction as it is design. I set the direction for each title and work with illustrators, 3D artists and other designers to carry it through to the final build, so thirty-odd games still read as one studio. It's paid off where it counts: aggregators have repeatedly singled out the quality of our game design, and the systems behind it let us keep shipping at that bar without slowing down.",
       "blocks": [
         {
+          "type": "text",
+          "heading": "Client hub",
+          "body": "A signed-in hub where casino operators find every Jackpot Studios game, play the demos, copy game codes and download marketing art.",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796171534/p5ey0547osfkkidkuwvc.mp4",
+          "caption": "Custom games hero animation",
+          "batch": "2026-12"
+        },
+        {
+          "type": "text",
+          "heading": "Landing page",
+          "body": "The new jackpot.studio landing page: fully branded Originals and distinctive Slots, made for casino operators.",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173289/tyrehwxqe4mmevenhqdk.png",
+          "caption": "Landing page hero",
+          "batch": "2026-12"
+        },
+        {
+          "type": "text",
+          "heading": "Snort",
+          "body": "The loading bar is a mirror tray: he hangs off it and snorts the line while the game loads. What's left on the tray is the progress.",
+          "batch": "2026-12"
+        },
+        {
+          "type": "embed",
+          "src": "/embeds/snort-loader/",
+          "ratio": "4/3",
+          "bg": "#F5F5F5",
+          "caption": "Snort loader, live",
+          "batch": "2026-12"
+        },
+        {
+          "type": "text",
+          "heading": "Operator onboarding",
+          "body": "Where a new casino signs up, sends its compliance documents and gets its API keys, on staging first and production once approved.",
+          "batch": "2026-12"
+        },
+        {
+          "type": "duo",
+          "images": [
+            "https://res.cloudinary.com/pc2jrabx/image/upload/v1796171536/sehvcuinoswllx89rnlf.png",
+            "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173291/zgv0nr8juhx0t07fwpix.png"
+          ],
+          "caption": "API keys and verification on mobile",
+          "batch": "2026-12"
+        },
+        {
           "type": "duo",
           "images": [
             "https://res.cloudinary.com/pc2jrabx/video/upload/v1785963687/lih8w7ms5yjhy3urgfif.mp4",
@@ -695,6 +774,168 @@
       "outfit": null,
       "metricValue": "0→50k+",
       "metricUnit": "users"
+    },
+    {
+      "title": "Grail",
+      "client": "Confidential client",
+      "website": "",
+      "desc1": "A mobile app for opening collectible card packs: pick a pack, swipe to rip it open and watch a graded card climb through the rarities before it lands.",
+      "desc2": "I designed the opening itself inside the client's app: the 3D pack and tear, the graded slab, the rarity reveal and the result screen.",
+      "metric": "New project",
+      "metricValue": "New",
+      "metricUnit": "project",
+      "outfit": null,
+      "slug": "grail",
+      "blocks": [
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796171543/m4rq3mkcfa5ucuiem84n.mp4",
+          "caption": "Pack opening and card reveal",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796171539/oxmm43vspvp06pztxxed.mp4",
+          "caption": "Graded card slab",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796171547/urzdrtuazdpzzsq7uavv.mp4",
+          "caption": "Pack shop and pick",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796171556/i8td5j1qv9kbckdsdvie.png",
+          "caption": "Browse, pick, reveal",
+          "batch": "2026-12"
+        }
+      ]
+    },
+    {
+      "title": "Le Chad",
+      "client": "Jackpot Studios",
+      "website": "",
+      "desc1": "A looksmaxxing satire slot for Jackpot Studios: a nerd climbs five stages from Normie to a marble Gigachad, one Ascension at a time.",
+      "desc2": "Laura painted the characters and symbols. I directed the art and designed the UI, the big moments and the motion, and built the playable prototype.",
+      "metric": "New slot",
+      "metricValue": "New",
+      "metricUnit": "slot",
+      "outfit": null,
+      "slug": "le-chad",
+      "blocks": [
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169804/olgn8pmqnpjnrbfqr1nv.mp4",
+          "caption": "Base game",
+          "batch": "2026-12"
+        },
+        {
+          "type": "embed",
+          "src": "/embeds/le-chad-banners/",
+          "ratio": "4/3",
+          "bg": "#F5F5F5",
+          "caption": "Big win banners",
+          "batch": "2026-12"
+        },
+        {
+          "type": "embed",
+          "src": "/embeds/le-chad-big-win/",
+          "ratio": "4/3",
+          "bg": "#F5F5F5",
+          "caption": "Big win escalation",
+          "batch": "2026-12"
+        },
+        {
+          "type": "embed",
+          "src": "/embeds/le-chad-locked-in/",
+          "ratio": "4/3",
+          "bg": "#F5F5F5",
+          "caption": "Free spins intro",
+          "batch": "2026-12"
+        },
+        {
+          "type": "embed",
+          "src": "/embeds/le-chad-aura-arrow/",
+          "ratio": "4/3",
+          "bg": "#F5F5F5",
+          "caption": "Aura meter",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173293/q9mmivkfw1hb3uuz1qcg.png",
+          "caption": "Symbols, painted by Laura",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173316/wnbzvwkfvb8scjal7o6e.mp4",
+          "caption": "Characters, painted by Laura",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169812/hgxw9y2we3gl0kngiejx.mp4",
+          "caption": "Mobile",
+          "batch": "2026-12"
+        }
+      ]
+    },
+    {
+      "title": "Executive affAIrs",
+      "client": "Jackpot Studios",
+      "website": "",
+      "desc1": "A Jackpot Studios original: a CEO climbs the corner office one fling at a time, and one of the doors hides a spy.",
+      "desc2": "I designed the game, the pixel-art direction, the UI and motion, and the launch kit for jackpot.bet.",
+      "metric": "New original",
+      "metricValue": "New",
+      "metricUnit": "original",
+      "outfit": null,
+      "slug": "executive-affairs",
+      "blocks": [
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173296/pth2jd7dpofy9bqch9ih.mp4",
+          "caption": "Gameplay",
+          "batch": "2026-12"
+        },
+        {
+          "type": "embed",
+          "src": "/embeds/executive-affairs-jacket/",
+          "ratio": "4/3",
+          "bg": "#F5F5F5",
+          "caption": "Leather Jacket switch",
+          "batch": "2026-12"
+        },
+        {
+          "type": "embed",
+          "src": "/embeds/executive-affairs-door/",
+          "ratio": "4/3",
+          "bg": "#F5F5F5",
+          "caption": "Door reveal: affair or spy",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173300/kahb9degfkszaq2tujwu.mp4",
+          "caption": "Mobile game and finale",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173304/xrry0jnciyn7dvbc2xlx.mp4",
+          "caption": "Ending scene",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173306/csim7v65ckp4hgnmc3ee.png",
+          "caption": "Launch stories",
+          "batch": "2026-12"
+        }
+      ]
     }
   ],
   "stream": [
@@ -776,6 +1017,9 @@
     }
   ],
   "folderOrder": [
+    "grail",
+    "le-chad",
+    "executive-affairs",
     "vallum",
     "jackpot-studio",
     "emaily",
@@ -785,6 +1029,21 @@
     "bau-match"
   ],
   "strip": [
+    {
+      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796171543/m4rq3mkcfa5ucuiem84n.mp4",
+      "projectIdx": 7,
+      "batch": "2026-12"
+    },
+    {
+      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796169804/olgn8pmqnpjnrbfqr1nv.mp4",
+      "projectIdx": 8,
+      "batch": "2026-12"
+    },
+    {
+      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173296/pth2jd7dpofy9bqch9ih.mp4",
+      "projectIdx": 9,
+      "batch": "2026-12"
+    },
     {
       "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1784851712/xch9sacwhrpw04lb6oi6.webp",
       "projectIdx": 3
@@ -815,7 +1074,7 @@
     }
   ],
   "publishedAt": "2026-08-07T10:45:30.113Z",
-  "savedAt": "2026-08-07T10:45:30.113Z",
+  "savedAt": "2026-12-02T01:05:07.000Z",
   "sameImage": [
     [
       "kir1x0lyxybrwfyspiya",

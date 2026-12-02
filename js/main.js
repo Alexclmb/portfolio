@@ -111,7 +111,7 @@ function folderHtml(c, p, tilt, n) {
   const docs = docsFor(c, p).map((u, i) =>
     `<span class="doc" style="--i:${i}"><img data-src="${esc(cdnAt(u, 120))}" alt="" decoding="async" draggable="false"></span>`).join('');
   return `<a class="folder" href="/${esc(p.slug)}" data-route="/${esc(p.slug)}" data-folder="${esc(p.slug)}" style="--n:${n}" aria-label="${esc(`${p.title}, ${p.metric}`)}">
-    <span class="folder-icon">${FOLDER_BACK}<span class="docs">${docs}</span><span class="f-front">${FOLDER_FRONT}<span class="sticker" data-peel="${PEEL[n % PEEL.length]}" style="--tilt:${tilt}deg"><b>${esc(p.metricValue || p.metric)}</b>${p.metricUnit ? `<i>${esc(p.metricUnit)}</i>` : ''}</span></span></span>
+    <span class="folder-icon">${FOLDER_BACK}<span class="docs">${docs}</span><span class="f-front">${FOLDER_FRONT}<span class="tag"><b>${esc(p.metricValue || p.metric)}</b>${p.metricUnit ? `<i>${esc(p.metricUnit)}</i>` : ''}</span></span></span>
     <span class="folder-label">${esc(p.title)}</span>
   </a>`;
 }

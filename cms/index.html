@@ -3905,10 +3905,21 @@ function blockSlot(src, bi, slot) {
 }
 
 function renderBlock(b, bi, total) {
-  const labels = { image: 'Full-width', duo: 'Two side by side', text: 'Text' };
+  const labels = { image: 'Full-width', duo: 'Two side by side', text: 'Text', embed: 'Live HTML' };
   let body = '';
 
-  if (b.type === 'image') {
+  if (b.type === 'embed') {
+    /* v2: a live HTML piece (an element lifted out of a game) served from /embeds/<name>/ in the repo.
+       The site mounts it only while it is on screen and opens it live in the lightbox. */
+    body = `
+      <div class="block-cap"><input type="text" data-block-key="src" data-bi="${bi}" value="${escAttr(b.src || '')}" placeholder="/embeds/name/ — the page's path in the repo" spellcheck="false"></div>
+      ${b.src ? `<div class="block-slot" style="aspect-ratio:${escAttr(String(b.ratio || '4/3').replace('/', ' / '))};padding:0;overflow:hidden;background:${escAttr(b.bg || '#F5F5F5')}"><iframe src="${escAttr(b.src)}" loading="lazy" style="width:100%;height:100%;border:0;display:block;pointer-events:none"></iframe></div>` : ''}
+      <div class="field-row">
+        <div class="block-cap"><input type="text" data-block-key="ratio" data-bi="${bi}" value="${escAttr(b.ratio || '4/3')}" placeholder="Ratio, e.g. 4/3"></div>
+        <div class="block-cap"><input type="text" data-block-key="bg" data-bi="${bi}" value="${escAttr(b.bg || '#F5F5F5')}" placeholder="Canvas colour, e.g. #F5F5F5"></div>
+      </div>
+      <div class="block-cap"><input type="text" data-block-key="caption" data-bi="${bi}" value="${escAttr(b.caption || '')}" placeholder="Caption (optional)"></div>`;
+  } else if (b.type === 'image') {
     body = blockSlot(b.image, bi, 0) + `
       <div class="block-cap"><input type="text" data-block-key="caption" data-bi="${bi}" value="${escAttr(b.caption || '')}" placeholder="Caption (optional)"></div>`;
   } else if (b.type === 'duo') {
@@ -3988,6 +3999,7 @@ function renderProjects() {
           <button class="btn btn--ghost btn--sm" data-action="add-block" data-type="image"><i class="ri-image-add-line"></i> Full-width image or video</button>
           <button class="btn btn--ghost btn--sm" data-action="add-block" data-type="duo"><i class="ri-layout-column-line"></i> Two side by side</button>
           <button class="btn btn--ghost btn--sm" data-action="add-block" data-type="text"><i class="ri-text"></i> Text</button>
+          <button class="btn btn--ghost btn--sm" data-action="add-block" data-type="embed"><i class="ri-code-box-line"></i> Live HTML</button>
         </div>
       </div>
     </div>
@@ -4135,6 +4147,7 @@ function renderProjects() {
       btn.onclick = () => {
         const t = btn.dataset.type;
         const fresh = t === 'text' ? { type: 'text', heading: '', body: '' }
+                    : t === 'embed' ? { type: 'embed', src: '', ratio: '4/3', bg: '#F5F5F5', caption: '' }
                     : t === 'duo'  ? { type: 'duo', images: [null, null], caption: '' }
                     :                { type: 'image', image: null, caption: '' };
         blocksOf().push(fresh);

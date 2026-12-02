@@ -1,0 +1,167 @@
+# Alex Colombel: Freelance product designer & design engineer in Barcelona
+
+Alex Colombel is a freelance product designer and developer, a design engineer, based in Barcelona, Spain. He designs and builds products end to end for startups and studios: product and UI design, design systems, brand identity, motion design, interactive prototypes built in code, and game UI and art direction for casino games.
+
+Hey, I'm Alex. For 8 years I've helped startups turn rough ideas into products people actually want to use. I obsess over the details so founders can focus on building the business.
+
+Contact: alex.colombel@gmail.com · https://alexcolombel.com/contact
+
+## Card pack opening experience for a collectibles app (Grail case study)
+
+URL: https://alexcolombel.com/grail
+Client: a confidential client
+Result: New project
+
+A mobile app for opening collectible card packs: pick a pack, swipe to rip it open and watch a graded card climb through the rarities before it lands.
+
+I designed the opening itself inside the client's app: the 3D pack and tear, the graded slab, the rarity reveal and the result screen.
+
+Shown: Pack opening and card reveal; Graded card slab; Pack shop and pick; Browse, pick, reveal.
+
+## Slot game art direction, UI and playable prototype (Le Chad case study)
+
+URL: https://alexcolombel.com/le-chad
+Client: Jackpot Studios
+Result: New slot
+
+A looksmaxxing satire slot for Jackpot Studios: a nerd climbs five stages from Normie to a marble Gigachad, one Ascension at a time.
+
+Laura painted the characters and symbols. I directed the art and designed the UI, the big moments and the motion, and built the playable prototype.
+
+Shown: Base game; Big win banners; Big win escalation; Free spins intro; Aura meter; Symbols, painted by Laura; Characters, painted by Laura; Mobile.
+
+## Casino original: game design, pixel-art direction and UI (Executive affAIrs case study)
+
+URL: https://alexcolombel.com/executive-affairs
+Client: Jackpot Studios
+Result: New original
+
+A Jackpot Studios original: a CEO climbs the corner office one fling at a time, and one of the doors hides a spy.
+
+I designed the game, the pixel-art direction, the UI and motion, and the launch kit for jackpot.bet.
+
+Shown: Gameplay; Leather Jacket switch; Door reveal: affair or spy; Mobile game and finale; Ending scene; Launch stories.
+
+## AI analytics dashboard design (Vallum case study)
+
+URL: https://alexcolombel.com/vallum
+Client: Vallum
+Result: +92% satisfaction score
+
+Designing the interface layer for an AI-powered analytics platform: a complex dashboard that surfaces real-time data, model outputs, and user controls in a way that feels approachable, not overwhelming.
+
+Deep collaboration with engineers and data scientists to translate complexity into a UI that non-technical users could act on confidently. Shipped with a 92% satisfaction score in post-launch surveys.
+
+## Casino game UI, art direction and design systems (Jackpot Studios case study)
+
+URL: https://alexcolombel.com/jackpot-studio
+Client: Jackpot Studios
+Result: 0 → 50k+ users
+
+I joined Jackpot Studios at the very beginning as its first designer and built the studio's visual language from the ground up. As Art Director I've shipped 30+ casino titles, slots, table games and originals. Owning game UI, art direction and animation on each one, along with the design systems, operator tools and marketing assets that sit around them.
+
+The job is as much direction as it is design. I set the direction for each title and work with illustrators, 3D artists and other designers to carry it through to the final build, so thirty-odd games still read as one studio. It's paid off where it counts: aggregators have repeatedly singled out the quality of our game design, and the systems behind it let us keep shipping at that bar without slowing down.
+
+### Client hub
+
+A signed-in hub where casino operators find every Jackpot Studios game, play the demos, copy game codes and download marketing art.
+
+### Landing page
+
+The new jackpot.studio landing page: fully branded Originals and distinctive Slots, made for casino operators.
+
+### Snort
+
+The loading bar is a mirror tray: he hangs off it and snorts the line while the game loads. What's left on the tray is the progress.
+
+### Operator onboarding
+
+Where a new casino signs up, sends its compliance documents and gets its API keys, on staging first and production once approved.
+
+Shown: Custom games hero animation; Landing page hero; Snort loader, live; API keys and verification on mobile; API keys and verification on mobile; Game animations; Game animations; Game UI; Marketing website; Craps UI and game assets; Craps UI and game assets; Plinko UI and game design; Mobile UI; Thumbnails; Game background animation; Slot symbol animation.
+
+## Email SaaS redesign and Apple Vision Pro prototype (Emaily case study)
+
+URL: https://alexcolombel.com/emaily
+Client: Emaily
+Result: +80% MRR
+
+Emaily is an email SaaS in one of the most crowded categories on the market, the product already existed and worked, so the job wasn't to invent it, it was to give it a reason to be chosen. I reworked the interface end to end and pushed the product somewhere none of its competitors had gone: a full prototype for Apple Vision Pro, reimagining what an inbox looks like in spatial computing.
+
+The redesign moved the numbers: a substantial jump in MRR (+80% MRR in 2 months) and a big influx of new users, and the Vision Pro concept gave the team a story to tell that nobody else in the category had at that time.
+
+## Brand identity, mobile app and website for a SaaS (Raena AI case study)
+
+URL: https://alexcolombel.com/raena-ai
+Client: Raena AI
+Result: 0 → 1M+ users
+
+A brand identity and creative strategy project for a SaaS company entering a new market. Starting from a brand audit and competitive analysis, we defined a new visual language, messaging framework, and design direction to resonate with users.
+
+Deliverables included a full brand identity system: logo, typography, color palette, illustration style alongside a digital brand guide, full mobile app design, marketing site design, and a suite of campaign assets.
+
+Shown: Platform UI; Mobile app UI; Referral LP; Hero video.
+
+## Software redesign for 30k+ users (Kodai case study)
+
+URL: https://alexcolombel.com/kodai
+Client: Kodai
+Result: 0 → 30k+ users
+
+A full software experience redesign for a software with over 30k users. The brief was to modernize the visual language while reducing friction in the core user flows: onboarding, navigation, and content discovery.
+
+Through extensive user interviews and A/B testing, we simplified the navigation, introduced a new interaction model, and built a motion design system to bring the software to life with purposeful micro-animations.
+
+## Product design for an early-stage startup (SmartSolve case study)
+
+URL: https://alexcolombel.com/smartsolve
+Client: SmartSolve
+Result: 0 → 500k+ users
+
+End-to-end product design for an early-stage startup, from initial discovery workshops and user research through to a complete, developer-ready design system. The challenge was creating a scalable interface architecture that could grow alongside the product.
+
+The result: a clean, modular UI built in Figma with a full component library, interactive prototype, and handoff documentation. The product launched in Q3 with a 40% improvement in task completion rate measured in usability testing.
+
+Shown: The mobile app got 100k+ download in the first month after the redesign.; The mobile app got 100k+ download in the first month after the redesign..
+
+## App redesign and design system (Bau Match case study)
+
+URL: https://alexcolombel.com/bau-match
+Client: Bau Match
+Result: +60% MRR
+
+I came onto Bau Match early and a first round of screens already existed. Rather than iterate on what was there, I rebuilt the foundation: a new design system, type scale, colour, components, motion that actually matched the product the team wanted to build, then took it through the full app.
+
+The rework paid for itself quickly. The app saw a significant lift in MRR and a large wave of new users after the redesign shipped, and the system made everything after it faster to build and easier to keep consistent as the product grew.
+
+## Reviews
+
+> Honestly can't thank you enough. The turnaround time for this project was so quick and the quality was so high. I really appreciate it.
+> (Cuzzy, Founder)
+
+> I would love to work with you more. I love fast turnaround especially from you. Your work has always caught my eye and you've done previous stuff for me which I loved!
+> (Tarun, CEO of jackpot.bet & studio)
+
+> You continuously amaze me with the creativity in these. I love the way the cities and the dots fade in.
+> (Starry, Founder)
+
+> This looks awesome, perfect. You are really talented. I can only thank you for these super fast returns, your work is awesome.
+> (Moritz, Founder)
+
+> Very professional and quick to work with, top quality results as well.
+> (Nick, Founder)
+
+> The design looks so nice after everything has been put together, probably the cleanest designed site I've seen so far.
+> (Ganz, Founder)
+
+> 11/10. A very cool dude who surprises me every time when we work together.
+> (CookLab, @CookLabIO)
+
+> Creative, fast & professional.
+> (sevnth, @txorigin)
+
+> Thank you again for the professionalism. The website is live!
+> (PIATEK9, p9solutions.it)
+
+> Really an awesome job you did Alex on the new website.
+> (Atoms, @Atoms)

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le Chad big win</title>
+<style>
+  /* Live embed for the portfolio case (block type "embed"): Le Chad's big-win escalation alone on the
+     neutral surface. One 140x win counts up; the banner slams up a tier at 40x (MOGGED) and 100x (ASCENDED),
+     as in the game (moment() / moUpgrade() in Le Chad (prototype)/slot/index.html). No scene, no sound. */
+  html,body{margin:0;height:100%;overflow:hidden;background:#F5F5F5}
+  #st{position:absolute;left:50%;top:50%;width:1040px;height:780px;margin:-390px 0 0 -520px;transform-origin:50% 50%}
+  .burst,.glints{position:absolute;inset:0;pointer-events:none}
+  .lt{position:absolute;background:center/contain no-repeat}
+  .mo{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;transition:opacity .4s ease, transform .4s ease}
+  .mo.out{opacity:0;transform:scale(1.04)}
+  .lkw{position:relative;width:680px;height:520px;display:grid;place-items:center}
+  .lite{position:absolute;left:50%;top:50%;width:550px;aspect-ratio:1;translate:-50% -50%;z-index:-1;background:center/contain no-repeat}
+  .lite.ring{background-image:url(a/ring.webp);animation:liteOn .85s linear both, liteBreathe 2.4s ease-in-out .85s infinite alternate}
+  .lite.halo{width:540px;background-image:url(a/halo.webp);animation:haloIn .9s cubic-bezier(.2,1.25,.4,1) both, haloSpin 48s linear infinite}
+  @keyframes liteOn{0%{opacity:0;scale:.86}7%{opacity:.9}13%{opacity:.08}21%{opacity:1}28%{opacity:.3}38%,100%{opacity:1;scale:1}}
+  @keyframes liteBreathe{to{transform:scale(1.035)}}
+  @keyframes haloIn{0%{opacity:0;scale:1.04;translate:-50% -50%}100%{opacity:1;scale:1;translate:-50% -50%}}
+  @keyframes haloSpin{to{rotate:360deg}}
+  .lk{display:block;max-width:680px;max-height:520px;width:auto;height:auto;opacity:0}
+  .lk.go{animation:lkSlam .5s cubic-bezier(.2,1.6,.45,1) both}
+  .lk.go.chroma{filter:drop-shadow(-6px 0 0 rgba(255,46,84,.85)) drop-shadow(6px 0 0 rgba(0,224,255,.85));
+    animation:lkSlam .5s cubic-bezier(.2,1.6,.45,1) both, lkChroma .16s steps(2) infinite}
+  @keyframes lkSlam{0%{opacity:0;transform:translateY(-3%) scale(1.1) rotate(-5deg)}45%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes lkChroma{50%{filter:drop-shadow(-3px 2px 0 rgba(255,46,84,.85)) drop-shadow(4px -2px 0 rgba(0,224,255,.85))}}
+  .a{height:104px;margin-top:6px;opacity:0}
+  .a.go{animation:fadeUp .45s ease-out both}
+  @keyframes fadeUp{from{opacity:0;translate:0 14px}to{opacity:1}}
+  .mo.hit .inner{animation:moShake .42s linear}
+  .inner{display:flex;flex-direction:column;align-items:center}
+  @keyframes moShake{0%,100%{transform:none}15%{transform:translate(-10px,6px)}30%{transform:translate(9px,-7px)}45%{transform:translate(-7px,-5px)}60%{transform:translate(6px,5px)}80%{transform:translate(-3px,2px)}}
+  /* the glints the banners are drawn with: gold here, so they read on the light surface */
+  .pz{position:absolute;background:#FFC93A;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);pointer-events:none}
+  .num{display:inline-flex;align-items:flex-end;height:1em;font-size:104px;line-height:1}
+  .num i{display:block;flex:none;height:1em;margin:0 -.03em;background:center/100% 100% no-repeat}
+  .num i.n0{width:.725em;background-image:url(a/n/0.webp)} .num i.n1{width:.45em;background-image:url(a/n/1.webp)}
+  .num i.n2{width:.655em;background-image:url(a/n/2.webp)} .num i.n3{width:.66em;background-image:url(a/n/3.webp)}
+  .num i.n4{width:.71em;background-image:url(a/n/4.webp)} .num i.n5{width:.65em;background-image:url(a/n/5.webp)}
+  .num i.n6{width:.685em;background-image:url(a/n/6.webp)} .num i.n7{width:.6em;background-image:url(a/n/7.webp)}
+  .num i.n8{width:.66em;background-image:url(a/n/8.webp)} .num i.n9{width:.655em;background-image:url(a/n/9.webp)}
+  .num i.nd{width:.645em;background-image:url(a/n/d.webp)} .num i.nc{width:.315em;background-image:url(a/n/c.webp)}
+  .num i.np{width:.3em;background-image:url(a/n/p.webp)}
+</style>
+</head>
+<body>
+<div id="st">
+  <div class="burst"></div>
+  <div class="mo"><div class="inner">
+    <div class="lkw"><div class="lite"></div><img class="lk" alt="" src="a/let-him-cook.webp"></div>
+    <div class="a"><span class="num" id="amt"></span></div>
+  </div></div>
+  <div class="glints"></div>
+</div>
+<script>
+const $ = s => document.querySelector(s), st = $('#st'), mo = $('.mo'), lk = $('.lk'), lite = $('.lite'), amt = $('#amt');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P = ['tape','hammer','jaw-gum','vial','hair-graft','syringe','mask'].map(n => 'a/s/' + n + '.webp');
+const CUT = {
+  'let-him-cook':{light:'ring', loot:20},
+  'mogged':{chroma:true, flashes:12, loot:26},
+  'ascended':{light:'halo', loot:36},
+};
+const WIN = 140, LADDER = [[40, 'mogged'], [100, 'ascended']];
+/* fit the 1040x780 design to the frame */
+function fit(){ const k = Math.min(innerWidth / 1040, innerHeight / 780); st.style.transform = 'scale(' + k + ')'; }
+addEventListener('resize', fit); fit();
+/* preload, so the first slam doesn't pop in half-decoded */
+const imgs = ['let-him-cook','mogged','ascended','ring','halo'].map(n => 'a/' + n + '.webp').concat(P, '0123456789cdp'.split('').map(c => 'a/n/' + c + '.webp'));
+const ready = Promise.all(imgs.map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+
+let timers = [], raf = 0;
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const anim = (el, kf, o) => el.animate(kf, o).finished.catch(() => {});
+function stop(){ timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+  document.querySelectorAll('.burst > *, .glints > *').forEach(e => e.remove()); }
+
+const NUMK = {'$':'d', ',':'c', '.':'p'};
+const fmt = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+function setNum(str){
+  const ks = [...str].map(ch => NUMK[ch] || (/\d/.test(ch) ? ch : '')).filter(Boolean);
+  while(amt.children.length < ks.length) amt.appendChild(document.createElement('i'));
+  while(amt.children.length > ks.length) amt.lastChild.remove();
+  ks.forEach((k, i) => { const c = 'n' + k; if(amt.children[i].className !== c) amt.children[i].className = c; });
+}
+const money = v => setNum('$' + fmt.format(v));
+function centre(){ const r = $('.lkw').getBoundingClientRect(), s = st.getBoundingClientRect(), k = s.width / 1040;
+  return {x:(r.left + r.width / 2 - s.left) / k, y:(r.top + r.height / 2 - s.top) / k, w:r.width / k, h:r.height / k}; }
+/* his products burst out from behind the banner, each on its own arc */
+function loot(n){
+  const box = $('.burst'), c = centre();
+  for(let i = 0; i < n; i++){
+    const d = document.createElement('div'), sz = 62 + Math.random() * 40;
+    d.className = 'lt'; d.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (c.x - sz / 2) + 'px;top:' + (c.y - sz / 2) + 'px;background-image:url(' + P[(i + (Math.random() * P.length | 0)) % P.length] + ')';
+    box.appendChild(d);
+    /* landing point inside the frame (5% margin), apex above the banner: a quadratic arc, fading as it lands */
+    const side = Math.random() < .5 ? -1 : 1, M = 52 + sz / 2;
+    const ex = side * (120 + Math.random() * (520 - M - 120)), ey = -120 + Math.random() * (740 - M - c.y + 120);
+    const ax = ex * .5, ay = -(c.y - M) * (.45 + Math.random() * .5);
+    const D = 1.1 + Math.random() * .5, r0 = Math.random() * 360, r1 = r0 + (Math.random() - .5) * 720;
+    const kf = [0, .1, .2, .35, .5, .65, .8, 1].map(t => { const x = 2 * (1 - t) * t * ax + t * t * ex, y = 2 * (1 - t) * t * ay + t * t * ey;
+      return {offset:t, opacity:t < .7 ? 1 : 1 - (t - .7) / .3, transform:'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (r0 + (r1 - r0) * t).toFixed(1) + 'deg) scale(' + (t ? 1 : .2) + ')'}; });
+    anim(d, kf, {duration:D * 1000, delay:Math.random() * 180, easing:'cubic-bezier(.25,.6,.5,1)', fill:'backwards'}).then(() => d.remove());
+  }
+}
+function star(x, y, sz, ms, rot){
+  const p = document.createElement('i'); p.className = 'pz'; p.style.cssText = 'left:' + (x - sz / 2) + 'px;top:' + (y - sz / 2) + 'px;width:' + sz + 'px;height:' + sz + 'px';
+  $('.glints').appendChild(p);
+  anim(p, [{transform:'scale(0) rotate(0deg)'}, {transform:'scale(1) rotate(' + rot / 2 + 'deg)', offset:.35}, {transform:'scale(0) rotate(' + rot + 'deg)'}], {duration:ms, easing:'ease-in-out'}).then(() => p.remove());
+}
+function glints(n){ const c = centre(); for(let i = 0; i < n; i++) later(() => star(c.x + (Math.random() - .5) * c.w * .95, c.y + (Math.random() - .5) * c.h * .9, 40 * (.55 + Math.random() * .8), 620, 90), i * 210 + Math.random() * 140); }
+/* MOGGED: the paparazzi - quick flashes all round the banner */
+function paparazzi(n){ for(let i = 0; i < n; i++) later(() => star(120 + Math.random() * 800, 110 + Math.random() * 560, 90 * (.7 + Math.random() * .6), 280, 40), i * 150 + Math.random() * 100); }
+function slam(name){
+  const c = CUT[name];
+  lk.src = 'a/' + name + '.webp'; lk.className = 'lk'; void lk.offsetWidth; lk.className = 'lk go' + (c.chroma ? ' chroma' : '');
+  lite.className = 'lite'; void lite.offsetWidth; if(c.light) lite.className = 'lite ' + c.light;
+  later(() => { mo.classList.remove('hit'); void mo.offsetWidth; mo.classList.add('hit'); loot(c.loot); glints(7); if(c.flashes) paparazzi(c.flashes); }, 300);
+}
+function run(){
+  stop(); mo.classList.remove('out', 'hit'); lk.className = 'lk'; lite.className = 'lite'; $('.a').className = 'a'; money(0);
+  later(() => slam('let-him-cook'), 300);
+  later(() => { $('.a').className = 'a go';
+    const t0 = performance.now(), ms = 4600; let step = 0;
+    const f = n => { const p = Math.min(1, (n - t0) / ms), v = WIN * p * (1.15 - .15 * p); money(v);
+      while(step < LADDER.length && v >= LADDER[step][0]){ slam(LADDER[step][1]); step++; }
+      if(p < 1) raf = requestAnimationFrame(f); else later(() => { mo.classList.add('out'); later(run, 1300); }, 2600); };
+    raf = requestAnimationFrame(f); }, 600);
+}
+function rest(){ stop(); lk.src = 'a/ascended.webp'; lk.style.opacity = 1; lite.className = 'lite halo'; lite.style.animation = 'none'; $('.a').style.opacity = 1; money(WIN); }
+ready.then(() => still ? rest() : run());
+/* paused while the tab is hidden: no work off screen */
+document.addEventListener('visibilitychange', () => { if(still) return; if(document.hidden) stop(); else run(); });
+</script>
+</body>
+</html>
