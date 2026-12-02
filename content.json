@@ -171,7 +171,8 @@
     "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173300/kahb9degfkszaq2tujwu.mp4": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173304/xrry0jnciyn7dvbc2xlx.mp4": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173306/csim7v65ckp4hgnmc3ee.png": "2400x1800",
-    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173316/wnbzvwkfvb8scjal7o6e.mp4": "2400x1800"
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173316/wnbzvwkfvb8scjal7o6e.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796174930/w8tdil0zvkpmaineotzo.mp4": "2400x1800"
   },
   "socials": {
     "x": "https://x.com/Alexclmb",
@@ -781,6 +782,18 @@
         },
         {
           "type": "text",
+          "heading": "Rugged",
+          "body": "A multiplayer chart game: everyone watches the same price climb, bets Up or Down with up to 10x leverage, and at a random moment the chart gets rugged to zero. I redesigned it into a clean trading-style chart with a reacting crowd, a trapdoor rug pull and a 3-second turnaround between charts.",
+          "batch": "2026-12"
+        },
+        {
+          "type": "image",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796174930/w8tdil0zvkpmaineotzo.mp4",
+          "caption": "Shared chart round",
+          "batch": "2026-12"
+        },
+        {
+          "type": "text",
           "heading": "Landing page",
           "body": "The new jackpot.studio landing page: fully branded Originals and distinctive Slots, made for casino operators.",
           "batch": "2026-12"
@@ -1046,7 +1059,7 @@
     }
   ],
   "publishedAt": "2026-08-07T10:45:30.113Z",
-  "savedAt": "2026-12-02T01:12:56.000Z",
+  "savedAt": "2026-12-02T01:28:51.000Z",
   "sameImage": [
     [
       "kir1x0lyxybrwfyspiya",
