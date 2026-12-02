@@ -61,7 +61,7 @@ function fillInfoRow(c) {
     $('socials').innerHTML = c.socialCodes.map(s => {
       const url = s.url || c.socials?.[s.key];
       const ic = { x: 'x', linkedin: 'linkedin', dribbble: 'dribbble' }[s.key] || (/t\.me/.test(url || '') ? 'telegram' : null);
-      return url ? `<a class="soc" href="${esc(url)}" aria-label="${esc(s.label)}" target="_blank" rel="noopener"><span class="code">${esc(s.code)}</span>${ic ? icon(ic, 16, 'ico') : ''}</a>` : '';
+      return url ? `<a class="soc" href="${esc(url)}" aria-label="${esc(s.label)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span class="code">${esc(s.code)}</span>${ic ? icon(ic, 16, 'ico') : ''}</a>` : '';
     }).filter(Boolean).join('');
   }
   if (c.location) $('city').textContent = c.location.city;

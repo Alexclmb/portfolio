@@ -651,7 +651,7 @@ export function renderCase(content, p, { onMedia, startAt = null }) {
       <div class="cta-wrap">
         <button class="btn btn-ghost" type="button" data-share><span class="btn-label"><span class="share-text">Share</span><span class="swap-icon">${icon('chevronRight', 15, 's1')}${icon('check', 15, 's2')}</span></span><span class="btn-icon">${icon('links', 16)}</span></button>
         ${ctaButton(content.ctaPrimaryLabel || 'Start a project')}
-        ${p.website ? `<a class="btn btn-line" href="${esc(p.website)}" target="_blank" rel="noopener">Live website${icon('external', 15)}</a>` : ''}
+        ${p.website ? `<a class="btn btn-line" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Live website${icon('external', 15)}</a>` : ''}
       </div>`;
     const blocksEl = el.querySelector('.blocks');
     const flat = [];   // every picture in order, for the lightbox
@@ -684,7 +684,7 @@ export function renderCase(content, p, { onMedia, startAt = null }) {
         d.className = 'db-text';
         d.innerHTML = (b.heading ? `<p class="db-text-h">${esc(b.heading)}</p>` : '') + paras.map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('');
         /* Dec 2: a section can link to its own playable build (only Alex's prototype links, never a PR/dev URL) */
-        if (b.link) d.insertAdjacentHTML('beforeend', `<p class="db-text-cta"><a class="btn btn-line" href="${esc(b.link)}" target="_blank" rel="noopener">${esc(b.linkLabel || 'Play the prototype')}${icon('external', 15)}</a></p>`);
+        if (b.link) d.insertAdjacentHTML('beforeend', `<p class="db-text-cta"><a class="btn btn-line" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${esc(b.linkLabel || 'Play the prototype')}${icon('external', 15)}</a></p>`);
         blocksEl.appendChild(d);
         return;
       }
@@ -776,7 +776,7 @@ export function renderContact(content) {
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
           <div class="cf-actions">
             <button class="btn btn-primary btn-lg" type="submit" id="cfSubmit"><span class="btn-label">Send enquiry</span><span class="btn-icon">${icon('sendPlane', 16)}</span></button>
-            <span class="cf-note"><span>or</span><a href="${esc(content.telegramUrl)}" target="_blank" rel="noopener">message me directly</a></span>
+            <span class="cf-note"><span>or</span><a href="${esc(content.telegramUrl)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">message me directly</a></span>
           </div>
           <p class="cf-fail" aria-live="polite"></p>
         </form>
