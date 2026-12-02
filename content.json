@@ -664,7 +664,8 @@
           "type": "text",
           "heading": "Client hub",
           "body": "A signed-in hub where casino operators find every Jackpot Studios game, play the demos, copy game codes and download marketing art.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "caption": ""
         },
         {
           "type": "image",
@@ -675,8 +676,9 @@
         {
           "type": "text",
           "heading": "Le Chad",
-          "body": "A looksmaxxing satire slot for Jackpot Studios: a nerd climbs five stages from Normie to a marble Gigachad, one Ascension at a time. Laura painted the characters and symbols. I directed the art and designed the UI, the big moments and the motion, and built the playable prototype.",
-          "batch": "2026-12"
+          "body": "A looksmaxxing satire slot for Jackpot Studios: a nerd climbs five stages from Normie to a marble Gigachad, one Ascension at a time.  I directed the art and designed the UI, the big moments and the motion, and built the playable prototype.",
+          "batch": "2026-12",
+          "caption": ""
         },
         {
           "type": "image",
@@ -719,13 +721,13 @@
         {
           "type": "image",
           "image": "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173293/q9mmivkfw1hb3uuz1qcg.png",
-          "caption": "Symbols, painted by Laura",
+          "caption": "Symbols",
           "batch": "2026-12"
         },
         {
           "type": "image",
           "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173316/wnbzvwkfvb8scjal7o6e.mp4",
-          "caption": "Characters, painted by Laura",
+          "caption": "Characters",
           "batch": "2026-12"
         },
         {
@@ -738,7 +740,8 @@
           "type": "text",
           "heading": "Executive affAIrs",
           "body": "A Jackpot Studios original: a CEO climbs the corner office one fling at a time, and one of the doors hides a spy. I designed the game, the pixel-art direction, the UI and motion, and the launch kit for jackpot.bet.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "caption": ""
         },
         {
           "type": "image",
@@ -784,7 +787,8 @@
           "type": "text",
           "heading": "Rugged",
           "body": "A multiplayer chart game: everyone watches the same price climb, bets Up or Down with up to 10x leverage, and at a random moment the chart gets rugged to zero. I redesigned it into a clean trading-style chart with a reacting crowd, a trapdoor rug pull and a 3-second turnaround between charts.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "caption": ""
         },
         {
           "type": "image",
@@ -796,7 +800,8 @@
           "type": "text",
           "heading": "Landing page",
           "body": "The new jackpot.studio landing page: fully branded Originals and distinctive Slots, made for casino operators.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "caption": ""
         },
         {
           "type": "image",
@@ -808,7 +813,8 @@
           "type": "text",
           "heading": "Snort",
           "body": "The loading bar is a mirror tray: he hangs off it and snorts the line while the game loads. What's left on the tray is the progress.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "caption": ""
         },
         {
           "type": "embed",
@@ -822,7 +828,8 @@
           "type": "text",
           "heading": "Operator onboarding",
           "body": "Where a new casino signs up, sends its compliance documents and gets its API keys, on staging first and production once approved.",
-          "batch": "2026-12"
+          "batch": "2026-12",
+          "caption": ""
         },
         {
           "type": "duo",
@@ -1059,7 +1066,7 @@
     }
   ],
   "publishedAt": "2026-08-07T10:45:30.113Z",
-  "savedAt": "2026-12-02T01:28:51.000Z",
+  "savedAt": "2026-12-02T11:26:14.618Z",
   "sameImage": [
     [
       "kir1x0lyxybrwfyspiya",
