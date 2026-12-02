@@ -64,6 +64,7 @@ function sim(){
   const end = steps[steps.length-1][0];
   timer = setTimeout(() => { if (mode!=='sim') return; L.complete().then(() => { document.getElementById('sn-loader').classList.add('gone'); timer = setTimeout(() => mode==='sim' && sim(), 1600); }); }, end + 400);
 }
+L.ready.then(sim);
 </script>
 
 </body>

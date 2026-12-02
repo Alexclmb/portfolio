@@ -790,7 +790,7 @@
         {
           "type": "text",
           "heading": "Executive affAIrs",
-          "body": "A Jackpot Studios original: a CEO climbs the corner office one fling at a time, and one of the doors hides a spy. I designed the game, the pixel-art direction, the UI and motion, and the launch kit for jackpot.bet.",
+          "body": "A Jackpot Studios original: a CEO climbs the corner office one fling at a time, and one of the doors hides a spy. I designed the game, the pixel-art direction, the UI and motion, and the launch kit.",
           "batch": "2026-12",
           "link": "https://corneroffice--jackpot-protos.netlify.app/?map=world",
           "linkLabel": "Play the prototype"
@@ -850,10 +850,8 @@
         {
           "type": "text",
           "heading": "Landing page",
-          "body": "The new jackpot.studio landing page: fully branded Originals and distinctive Slots, made for casino operators.",
-          "batch": "2026-12",
-          "link": "https://jackpot.studio",
-          "linkLabel": "Visit the site"
+          "body": "The new Jackpot Studios landing page: fully branded Originals and distinctive Slots, made for casino operators.",
+          "batch": "2026-12"
         },
         {
           "type": "image",
@@ -1147,7 +1145,7 @@
     }
   ],
   "publishedAt": "2026-08-07T10:45:30.113Z",
-  "savedAt": "2026-12-02T12:30:54.000Z",
+  "savedAt": "2026-12-02T13:03:10.000Z",
   "sameImage": [
     [
       "e9n4js9cmj9flstniipa",
