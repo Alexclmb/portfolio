@@ -37,6 +37,7 @@
   .tile-art img { width: 100%; height: 100%; object-fit: cover; outline: 1px solid rgb(255 255 255 / 0.1); outline-offset: -1px; border-radius: inherit; }
   .tile-art::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 150ms ease; pointer-events: none; }
   .tile.hov .tile-art::after { box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.24); }
+  .tile-art::after { transition: box-shadow 300ms ease; }
   /* holographic tilt: the art sinks under the pointer and a foil + glare follow it */
   .tile-art { --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; --foil: 0; transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 600ms var(--ease-out); }
   .tile-art.tilting { transition: transform 120ms ease-out; }
@@ -158,42 +159,34 @@ if (still) {
     s.setProperty('--mx', px * 100 + '%'); s.setProperty('--my', py * 100 + '%'); s.setProperty('--foil', '0.6');
     s.setProperty('--ry', ((px - 0.5) * 2 * TILT * 0.6).toFixed(2) + 'deg'); s.setProperty('--rx', (-(py - 0.5) * 2 * TILT * 0.6).toFixed(2) + 'deg'); });
 } else {
-  /* ---- the ghost cursor: a time-keyed Catmull-Rom path (Barry-Goldman, knots = seconds) that sweeps each card
-     for ~2.5 s, hops the gap, then leaves the row and lets the cards rest flat. Never drawn. ---- */
-  const PASS = [[0, 0.06, 0.66], [0.45, 0.24, 0.28], [0.95, 0.68, 0.16], [1.5, 0.9, 0.5], [2.0, 0.56, 0.84], [2.5, 0.95, 0.56]];
-  const flipY = (p) => p.map(([t, x, y]) => [t, x, 1 - y + 0.04]);
-  const PASSES = [PASS, flipY(PASS), PASS.map(([t, x, y]) => [t, x, Math.min(0.9, y + 0.04)])];
-  const KEYS = [], add = (t, x, y) => KEYS.push({ t, x, y });
-  add(0, 46, 730);                                                                   // off the row, bottom left
-  let t = 0.55;
-  PASSES.forEach((pass, i) => {
-    pass.forEach(([dt, fx, fy]) => add(t + dt, LEFT[i] + fx * W, TOP + fy * H));
-    t += 2.5;
-    if (i < 2) { add(t + 0.2, LEFT[i] + W + 21.5, TOP + 0.5 * H); t += 0.4; }       // across the gap
-  });
-  add(t + 0.55, 1138, 740);                                                          // away, bottom right
-  const LOOP = t + 0.55 + 1.8;                                                       // then the cards rest flat
-  function path(s){
-    if (s >= KEYS[KEYS.length - 1].t) return KEYS[KEYS.length - 1];
-    let j = 0; while (KEYS[j + 1].t <= s) j++;
-    const P1 = KEYS[j], P2 = KEYS[j + 1], P0 = KEYS[j - 1] || { t: P1.t - 1, x: P1.x, y: P1.y }, P3 = KEYS[j + 2] || { t: P2.t + 1, x: P2.x, y: P2.y };
-    const L = (a, b, ta, tb, key) => ((tb - s) * a[key] + (s - ta) * b[key]) / (tb - ta);
-    const out = {};
-    for (const key of ['x', 'y']) {
-      const A1 = L(P0, P1, P0.t, P1.t, key), A2 = L(P1, P2, P1.t, P2.t, key), A3 = L(P2, P3, P2.t, P3.t, key);
-      const B1 = ((P2.t - s) * A1 + (s - P0.t) * A2) / (P2.t - P0.t), B2 = ((P3.t - s) * A2 + (s - P1.t) * A3) / (P3.t - P1.t);
-      out[key] = ((P2.t - s) * B1 + (s - P1.t) * B2) / (P2.t - P1.t);
+  /* ---- the ghost loop (Dec 2, Alex: "start idle, card 1, middle, right, all idle, smooth loop"):
+     a timeline, not a cursor. Each card eases into its hover, drifts, eases back to flat; the loop
+     starts and ends with all three idle, so it joins seamlessly. ---- */
+  const IDLE_IN = 1.0, CARD = 2.6, EASE = 0.45, IDLE_OUT = 1.2;
+  const LOOP = IDLE_IN + 3 * CARD + IDLE_OUT;
+  const smooth = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  function ghostAt(s){
+    for (let i = 0; i < 3; i++) {
+      const u = (s - IDLE_IN - i * CARD) / CARD;                   // 0..1 across this card's slot
+      const amp = u <= 0 || u >= 1 ? 0 : smooth(u * CARD / EASE) * smooth((1 - u) * CARD / EASE);
+      const art = arts[i], st2 = art.style;
+      if (amp <= 0.001) { if (art.classList.contains('tilting')) untilt(art); tiles[i].classList.remove('hov'); continue; }
+      const ph = i * 1.7;                                          // each card drifts a little differently
+      const px = 0.5 + 0.40 * amp * Math.sin(u * Math.PI * 2 * 0.85 + ph);
+      const py = 0.5 + 0.30 * amp * Math.sin(u * Math.PI * 2 * 1.25 + ph + 1.1);
+      tiles[i].classList.toggle('hov', amp > 0.3); art.classList.add('tilting');
+      st2.setProperty('--mx', (px * 100).toFixed(1) + '%'); st2.setProperty('--my', (py * 100).toFixed(1) + '%');
+      st2.setProperty('--foil', amp.toFixed(3));
+      st2.setProperty('--ry', ((px - 0.5) * 2 * TILT).toFixed(2) + 'deg'); st2.setProperty('--rx', (-(py - 0.5) * 2 * TILT).toFixed(2) + 'deg');
     }
-    return out;
   }
-
   let raf = 0, t0 = 0, ghost = true, resume = 0;
   function frame(now){
-    const s = ((now - t0) / 1000) % LOOP, p = path(s);
-    pointAt(p.x, p.y);
+    ghostAt(((now - t0) / 1000) % LOOP);
     raf = requestAnimationFrame(frame);
   }
-  function startGhost(){ cancelAnimationFrame(raf); ghost = true; t0 = performance.now(); raf = requestAnimationFrame(frame); }
+  function startGhost(){ cancelAnimationFrame(raf); setHover(-1); ghost = true; t0 = performance.now(); raf = requestAnimationFrame(frame); }
+  window.__ghostRestart = startGhost;   /* used by the recorder to capture exactly one loop */
   function stopGhost(){ cancelAnimationFrame(raf); raf = 0; ghost = false; }
 
   /* a real pointer takes over; the loop comes back 1.5 s after it leaves */

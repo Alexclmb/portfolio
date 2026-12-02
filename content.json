@@ -173,7 +173,7 @@
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796173306/csim7v65ckp4hgnmc3ee.png": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/video/upload/v1796173316/wnbzvwkfvb8scjal7o6e.mp4": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/video/upload/v1796174930/w8tdil0zvkpmaineotzo.mp4": "2400x1800",
-    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213119/pb9washlxesgr5fge8wi.mp4": "2400x1800",
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796230263/twpazvrdh80plvqdrigt.mp4": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213149/xet8xviejxpl3m3xxoys.png": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212440/f6mfselj3dxdgwaendxr.png": "3200x2400",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212459/crtr1lrfjor3gjoel7rm.png": "2400x1800",
@@ -218,7 +218,7 @@
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796212473/larckdigaznzcww4nlwc.png": "3200x2400",
     "https://res.cloudinary.com/pc2jrabx/image/upload/v1796213081/q6deqn5g4mn7j6fjvywn.png": "2400x1800",
     "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213567/uvundnqkmmnvru4ne0ld.mp4": "2400x1800",
-    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796229682/weuemflcvrmfxfbs5coc.mp4": "2400x1800"
+    "https://res.cloudinary.com/pc2jrabx/video/upload/v1796230266/x6syetlwr0etlg1okvqh.mp4": "2400x1800"
   },
   "socials": {
     "x": "https://x.com/Alexclmb",
@@ -645,7 +645,7 @@
         },
         {
           "type": "image",
-          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796213119/pb9washlxesgr5fge8wi.mp4",
+          "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796230263/twpazvrdh80plvqdrigt.mp4",
           "caption": ""
         }
       ],
@@ -1111,7 +1111,7 @@
       "batch": "2026-12"
     },
     {
-      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796229682/weuemflcvrmfxfbs5coc.mp4",
+      "image": "https://res.cloudinary.com/pc2jrabx/video/upload/v1796230266/x6syetlwr0etlg1okvqh.mp4",
       "projectIdx": 6,
       "batch": "2026-12"
     },
